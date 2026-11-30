@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Susan B. Anthony Diaries: editorial comments</title></titleStmt>
+      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
+      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy xml:id="editorial-comments">
+          <category xml:id="note-convention">
+            <catDesc>Anthony identifies Stanton as president of the convention and names several other participants.</catDesc>
+          </category>
+          <category xml:id="note-report">
+            <catDesc>Anthony records working on the convention report until 5 p.m. before leaving that evening.</catDesc>
+          </category>
+          <category xml:id="note-colorado">
+            <catDesc>Anthony gives a reason for traveling to Colorado. She plans to begin a canvass for woman suffrage.</catDesc>
+          </category>
+          <category xml:id="note-missed-meeting">
+            <catDesc>Anthony hears about Stanton’s lecture from a fellow traveler and regrets missing her.</catDesc>
+          </category>
+          <category xml:id="note-letter">
+            <catDesc>Anthony writes that Stanton’s letter did her good. She gives no details about its purpose.</catDesc>
+          </category>
+          <category xml:id="note-lebanon-vote">
+            <catDesc>Anthony records a standing vote in support of woman suffrage at a temperance gathering.</catDesc>
+          </category>
+          <category xml:id="note-christmas-visit">
+            <catDesc>Anthony records spending two hours with Stanton during a journey that involved waiting at depots and traveling by sleigh.</catDesc>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+  </teiHeader>
+
+  <text><body><p>Annotation records for the edition.</p></body></text>
+  
+</TEI>

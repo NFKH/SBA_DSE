@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Susan B. Anthony Diaries: themes annotations</title></titleStmt>
+      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
+      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <classDecl>
+        <taxonomy xml:id="themes">
+          <category xml:id="organizing">
+            <catDesc><term>Suffrage organizing</term>. Collective action for voting rights, including convention leadership, public speaking at suffrage events, canvassing, and public expressions of support. The Washington convention (1877, p. 27) and the standing vote at a temperance gathering in Lebanon, Ohio (1878, p. 95), show two forms of collective action.</catDesc>
+          </category>
+          <category xml:id="political-labor">
+            <catDesc><term>Political labor</term>. The work behind public advocacy, including writing reports and arranging lectures.</catDesc>
+          </category>
+          <category xml:id="mobility">
+            <catDesc><term>Mobility</term>. Travel and logistics, including routes, transport, and scheduling.</catDesc>
+          </category>
+          <category xml:id="correspondence">
+            <catDesc>Letters and their role in maintaining relationships while traveling.</catDesc>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+  </teiHeader>
+  
+  <text><body><p>Annotation records for the edition.</p></body></text>
+ 
+</TEI>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S. B. A. Diaries: A Digital Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/mirador@latest/dist/mirador.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mirador@3.4.3/dist/mirador.min.js"></script>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body class="viewer-page">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">S. B. A. Diaries: A Digital Edition</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Homepage</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="manuscripts-index.html">Manuscripts Index</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="viewer.html">Viewer</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="documentation.html">Documentation</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Diary controls -->
+  <div class="container mt-3 mb-2 text-center">
+    <div class="manuscript-nav flex-wrap gap-2" role="group" aria-label="Diary controls">
+      <button id="prev-manuscript" type="button" class="btn btn-outline-secondary btn-sm">
+        Previous diary
+      </button>
+
+      <div id="manuscript-date" class="fw-bold small px-2"></div>
+
+      <button id="next-manuscript" type="button" class="btn btn-outline-secondary btn-sm">
+        Next diary
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+        <label for="surface-selector" class="mb-0">Transcription page</label>
+        <select id="surface-selector" class="form-select form-select-sm w-auto"></select>
+      </div>
+
+      <button
+        id="toggle-sidebar"
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        aria-controls="metadata-sidebar"
+      >
+        Metadata
+      </button>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <aside id="metadata-sidebar" aria-labelledby="metadata-heading">
+      <div class="sidebar-header">
+        <h2 id="metadata-heading" class="h5 mb-0">Metadata</h2>
+        <button
+          id="close-sidebar"
+          type="button"
+          class="btn-close"
+          aria-label="Close metadata"
+        ></button>
+      </div>
+
+      <div id="metadata-content" class="sidebar-content"></div>
+    </aside>
+
+    <div class="content-wrapper d-flex w-100">
+      <section class="col-6 left-column" aria-label="Manuscript facsimile">
+        <div id="iiif-viewer-wrapper">
+          <div id="iiif-viewer-0"></div>
+        </div>
+      </section>
+
+      <section class="col-6 right-column d-flex flex-column" aria-label="Transcription and annotations">
+        <div class="transcription-box">
+          <div id="transcription-content" class="px-2 py-1"></div>
+        </div>
+
+        <aside id="annotations-box" class="annotations-box d-none" aria-labelledby="annotations-heading">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 id="annotations-heading" class="h5 mb-0">Annotations</h2>
+
+            <button
+              id="close-annotations"
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              aria-label="Close annotations"
+            >
+              x
+            </button>
+          </div>
+
+          <div id="annotations-content"></div>
+        </aside>
+      </section>
+    </div>
+  </main>
+    
+    <!-- Footer -->
+    <footer class="text-center py-4">
+      <p>This project was developed by <strong>Nazanin Fakharian</strong> | <a href="mailto:nazanin.fakharian@studio.unibo.it">nazanin.fakharian@studio.unibo.it</a> | <a href="https://github.com/Theengwar" class="bi bi-github" target="_blank"></a> | Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></p>
+      <p>This website is an end-of-course project for the <a href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/478841" target="_blank">Digital Scholarly Editing: Theory, Methods and Practice</a> (2024/2025) course of the <a href="https://corsi.unibo.it/2cycle/DigitalHumanitiesKnowledge" target="_blank">Master Degree in Digital Humanities and Digital Knowledge (DHDK)</a>, held by professor Paola Maria Carmela Italia.</p>
+    </footer>
+    <script src="viewer.js"></script>
+  </body>
+</html>

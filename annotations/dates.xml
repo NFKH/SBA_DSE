@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Susan B. Anthony Diaries: dates annotations</title></titleStmt>
+      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
+      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+    </fileDesc>
+  </teiHeader>
+
+  <text>
+    <body>
+      <list>
+        <item><date xml:id="date-1877-01-16" when="1877-01-16">16 January 1877</date><note>Washington convention, viewer page 27.</note></item>
+        <item><date xml:id="date-1877-01-22" when="1877-01-22">22 January 1877</date><note>Convention report and departure, viewer page 30.</note></item>
+        <item><date xml:id="date-1877-09-10" when="1877-09-10">10 September 1877</date><note>Departure for Colorado, viewer page 144.</note></item>
+        <item><date xml:id="date-1878-02-14" when="1878-02-14">14 February 1878</date><note>Darlington and the missed encounter with Stanton, viewer page 26.</note></item>
+        <item><date xml:id="date-1878-11-15" when="1878-11-15">15 November 1878</date><note>Letter from Stanton, viewer page 95.</note></item>
+        <item><date xml:id="date-1878-11-17" when="1878-11-17">17 November 1878</date><note>Temperance gathering in Lebanon, viewer page 95.</note></item>
+        <item><date xml:id="date-1878-12-25" when="1878-12-25">25 December 1878</date><note>Visit with Stanton and sleigh travel, viewer page 105.</note></item>
+      </list>
+    </body>
+  </text>
+
+</TEI>

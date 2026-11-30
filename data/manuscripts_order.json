@@ -1,0 +1,22 @@
+[
+  {
+    "id": "SBA_001",
+    "file": "SBA_001_Viewer.xml",
+    "manifest": "data/manifests/SBA_001_manifest.json",
+    "titleShort": "Diaries: 1878",
+    "titleFull": "Susan B. Anthony Papers: Daybook and Diaries, 1856-1906; Diaries; 1878",
+    "year": "1878",
+    "repository": "Library of Congress",
+    "itemUrl": "https://www.loc.gov/item/mss11049011/"
+  },
+  {
+    "id": "SBA_002",
+    "file": "SBA_002_Viewer.xml",
+    "manifest": "data/manifests/SBA_002_manifest.json",
+    "titleShort": "Diaries: 1877",
+    "titleFull": "Susan B. Anthony Papers: Daybook and Diaries, 1856-1906; Diaries; 1877",
+    "year": "1877",
+    "repository": "Library of Congress",
+    "itemUrl": "https://www.loc.gov/item/mss11049010/"
+  }
+]

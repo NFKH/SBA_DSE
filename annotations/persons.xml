@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Susan B. Anthony Diaries: persons annotations</title></titleStmt>
+      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
+      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+    </fileDesc>
+  </teiHeader>
+
+  <standOff>
+    <listPerson>
+      <person xml:id="stanton">
+        <persName>Elizabeth Cady Stanton</persName>
+        <note>Anthony names Stanton as convention president in January 1877. The selected 1878 entries record a missed encounter, a letter, and a visit.</note>
+      </person>
+      <person xml:id="lockwood">
+        <persName>Belva A. Lockwood</persName>
+        <note>Anthony records that Lockwood spoke on the Supreme Court at the January 1877 convention.</note>
+      </person>
+    </listPerson>
+  </standOff>
+  <text><body><p>Person records for the edition.</p></body></text>
+</TEI>

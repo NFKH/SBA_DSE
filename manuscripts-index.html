@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Susan B. Anthony Diaries</title>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="homepage">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Susan B. Anthony Diaries</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html" aria-current="page">Homepage</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="manuscripts-index.html">Manuscripts Index</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="viewer.html">Viewer</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="documentation.html">Documentation</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero section -->
+    <section class="hero">
+      <div class="hero-content text-center">
+        <h1>Manuscript Index</h1>
+
+        <div class="manuscript-filters">
+          <div class="manuscript-filter-buttons" role="group" aria-label="Filter manuscripts by">
+            <button type="button" data-filter="theme" aria-pressed="false"
+                    aria-controls="manuscript-filter-value">Theme</button>
+            <button type="button" data-filter="year" aria-pressed="true"
+                    aria-controls="manuscript-filter-value">Year</button>
+            <button type="button" data-filter="figure" aria-pressed="false"
+                    aria-controls="manuscript-filter-value">Figures</button>
+          </div>
+
+          <label id="manuscript-filter-label" class="visually-hidden"
+                for="manuscript-filter-value">Year</label>
+          <select id="manuscript-filter-value" class="form-select" disabled>
+            <option value="">Loading filters…</option>
+          </select>
+
+          <p id="manuscript-search-status" class="small mb-0" role="status"></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Main Content -->
+
+    <section id="manuscripts" class="manuscripts" aria-labelledby="manuscripts-title">
+      <!-- Manuscript cards will be dynamically inserted here by JavaScript -->
+      <h2 id="manuscripts-title">Manuscripts</h2>
+      <p id="manuscript-grid-status" role="status">Loading manuscripts…</p>
+      <div id="manuscript-grid" class="manuscript-grid"></div>
+
+      <template id="manuscript-card-template">
+        <article class="manuscript-card">
+          <div class="manuscript-preview">
+            <span>Facsimile preview unavailable</span>
+            <img alt="" decoding="async" hidden>
+          </div>
+
+          <div class="manuscript-body">
+            <p class="manuscript-id"></p>
+            <h3></h3>
+            <p class="manuscript-dates"></p>
+            <p class="manuscript-edition"></p>
+            <p class="manuscript-links"></p>
+
+            <details class="manuscript-page-matches" hidden>
+              <summary>Matching pages</summary>
+              <p class="small mb-2 mt-2" data-page-status role="status"></p>
+              <label class="small" hidden>
+                Page
+                <select class="form-select form-select-sm"></select>
+              </label>
+              <a class="d-inline-block mt-2" data-open-page hidden>Open page</a>
+            </details>
+
+            <details>
+              <summary>Worksheet metadata</summary>
+              <dl></dl>
+            </details>
+          </div>
+        </article>
+      </template>
+  
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4">
+    <p>This project was developed by <strong>Nazanin Fakharian</strong> | <a
+        href="mailto:nazanin.fakharian@studio.unibo.it">nazanin.fakharian@studio.unibo.it</a> | <a href="https://github.com/Theengwar"
+     class="bi bi-github" target="_blank"></a> | Licensed under <a
+        href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></p>
+    <p>This website is an end-of-course project for the <a
+        href="https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2024/478841"
+        target="_blank">Digital Scholarly Editing: Theory, Methods and Practice</a> (2024/2025) course of the <a
+        href="https://corsi.unibo.it/2cycle/DigitalHumanitiesKnowledge" target="_blank">Master Degree in Digital
+        Humanities and Digital Knowledge (DHDK)</a>, held by professor Paola Maria Carmela Italia.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    function entries(value) {
+      return Array.isArray(value) ? value : value ? [value] : [];
+    }
+
+    function identifier(resource) {
+      return typeof resource === 'string' ? resource : resource?.id || resource?.['@id'];
+    }
+
+    function imageURLs(resource, manifestURL) {
+      const fromService = entries(resource?.service).map(service => {
+        const base = identifier(service);
+        if (!base) return '';
+        const size = service.type === 'ImageService3' ? '480,' : '!480,480';
+        return base.replace(/\/$/, '') + '/full/' + size + '/0/default.jpg';
+      });
+
+      return [...fromService, identifier(resource)].filter(Boolean).flatMap(value => {
+        try {
+          const url = new URL(value, manifestURL);
+          return ['http:', 'https:'].includes(url.protocol) ? [url.href] : [];
+        } catch {
+          return [];
+        }
+      });
+    }
+
+    function manifestImages(manifest, url) {
+      const canvases = manifest.items ?? manifest.sequences?.[0]?.canvases ?? [];
+      const thumbnails = entries(manifest.thumbnail).flatMap(image => imageURLs(image, url));
+      const pageImages = canvases.slice(0, 3).flatMap(canvas => {
+        const v2 = entries(canvas.images).flatMap(annotation => entries(annotation.resource));
+        const v3 = entries(canvas.items).flatMap(page =>
+          entries(page.items).flatMap(annotation => entries(annotation.body))
+        );
+        return [...entries(canvas.thumbnail), ...v2, ...v3].flatMap(image => imageURLs(image, url));
+      });
+      return [...new Set([...thumbnails, ...pageImages])];
+    }
+
+    function showPreview(image, url) {
+      return new Promise(resolve => {
+        const timer = setTimeout(() => finish(false), 5000);
+
+        function finish(loaded) {
+          clearTimeout(timer);
+          image.onload = null;
+          image.onerror = null;
+          if (!loaded) image.removeAttribute('src');
+          resolve(loaded);
+        }
+
+        image.onload = () => finish(true);
+        image.onerror = () => finish(false);
+        image.src = url;
+      });
+    }
+
+    async function loadPreview(preview) {
+      const image = preview.querySelector('img');
+      const message = preview.querySelector('span');
+      const sample = preview.dataset.sample;
+      message.textContent = 'Loading facsimile…';
+      try {
+        let loaded = sample ? await showPreview(image, sample) : false;
+        if (!loaded) {
+          const url = preview.dataset.manifest;
+          const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+          if (!response.ok) throw new Error('IIIF manifest unavailable');
+          for (const candidate of manifestImages(await response.json(), url).slice(0, 4)) {
+            if (candidate === sample) continue;
+            loaded = await showPreview(image, candidate);
+            if (loaded) break;
+          }
+        }
+        if (loaded) {
+          image.hidden = false;
+          message.hidden = true;
+          return;
+        }
+      } catch {
+        // A catalogue card stays readable if the archive cannot supply a preview.
+      }
+      message.textContent = 'Facsimile preview unavailable';
+    }
+
+    const availableEditions = {
+      SBA_001: 'SBA_001_Viewer.xml',
+      SBA_002: 'SBA_002_Viewer.xml'
+    };
+
+    const sampleFacsimiles = {
+      SBA_001: 'https://tile.loc.gov/image-services/iiif/service:mss:mss11049:mss11049-002:00647/full/!480,480/0/default.jpg',
+      SBA_002: 'https://tile.loc.gov/image-services/iiif/service:mss:mss11049:mss11049-002:00435/full/!480,480/0/default.jpg'
+    };
+
+    function appendCatalogueLink(container, label, href) {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = href;
+      container.append(link);
+    }
+
+    function buildManuscriptCard(row, template) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      const id = String(row['item id']).trim();
+      const title = String(row.title || id).trim();
+      const shortTitle = title.split(';').at(-1).trim();
+      const manifest = String(row['IIIF manifest JSON/LD'] ?? '').trim();
+      const editionFile = availableEditions[id];
+
+      card.id = id;
+      card.querySelector('.manuscript-id').textContent = id;
+
+      const heading = card.querySelector('h3');
+      heading.id = `${id}-title`;
+      heading.textContent = /^\d{4}$/.test(shortTitle)
+        ? `${String(row.type || 'Diary').trim()}, ${shortTitle}`
+        : shortTitle;
+      card.setAttribute('aria-labelledby', heading.id);
+
+      const preview = card.querySelector('.manuscript-preview');
+      preview.dataset.manifest = /^https?:\/\//i.test(manifest) ? manifest : '';
+      preview.dataset.sample = sampleFacsimiles[id] || '';
+      preview.querySelector('img').alt = `Sample facsimile for ${heading.textContent}`;
+
+      const dates = card.querySelector('.manuscript-dates');
+      for (const key of ['date-start', 'date-end']) {
+        const value = String(row[key] ?? '').trim().slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) continue;
+
+        const time = document.createElement('time');
+        time.dateTime = value;
+        time.textContent = value;
+        if (dates.childElementCount) dates.append(' – ');
+        dates.append(time);
+      }
+
+      card.querySelector('.manuscript-edition').textContent = editionFile
+        ? 'Edition available'
+        : id === 'SBA_003' ? 'Edition planned' : 'Catalogue entry';
+
+      const links = card.querySelector('.manuscript-links');
+      if (/^https?:\/\/(?:www\.)?loc\.gov\/item\/[^/]+\/manifest\.json$/i.test(manifest)) {
+        appendCatalogueLink(links, 'Library of Congress', manifest.replace(/manifest\.json$/, ''));
+      }
+      if (editionFile) {
+        appendCatalogueLink(links, 'Open edition', `viewer.html?file=${encodeURIComponent(editionFile)}`);
+      }
+
+      const details = card.querySelector('dl');
+      for (const [key, rawValue] of Object.entries(row)) {
+        const value = String(rawValue ?? '').trim();
+        if (!value || ['item id', 'date-start', 'date-end'].includes(key)) continue;
+
+        const term = document.createElement('dt');
+        term.textContent = key === 'title' ? 'Full title' : key[0].toUpperCase() + key.slice(1);
+
+        const description = document.createElement('dd');
+        if (/^https?:\/\/\S+$/i.test(value)) {
+          appendCatalogueLink(description, value, value);
+        } else {
+          description.textContent = value;
+        }
+
+        details.append(term, description);
+      }
+
+      return card;
+    }
+
+    async function renderManuscriptGrid() {
+      const grid = document.querySelector('#manuscript-grid');
+      const template = document.querySelector('#manuscript-card-template');
+      const status = document.querySelector('#manuscript-grid-status');
+
+      try {
+        const response = await fetch('./data/metadata.json');
+        if (!response.ok) throw new Error(`metadata.json returned HTTP ${response.status}`);
+
+        const records = await response.json();
+        const rows = records
+          .map(record => Object.fromEntries(
+            Object.entries(record).map(([key, value]) => [key.trim(), value])
+          ))
+          .filter(row => String(row['item id'] ?? '').trim())
+          .sort((a, b) => String(a['item id']).trim().localeCompare(
+            String(b['item id']).trim(), undefined, { numeric: true }
+          ));
+
+        grid.replaceChildren(...rows.map(row => buildManuscriptCard(row, template)));
+        status.textContent = `${rows.length} manuscripts in catalogue order.`;
+
+        setupManuscriptFilters(rows, grid);
+
+        const previews = grid.querySelectorAll(
+          '.manuscript-preview[data-manifest]:not([data-manifest=""]), ' +
+          '.manuscript-preview[data-sample]:not([data-sample=""])'
+        );
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              observer.unobserve(entry.target);
+              loadPreview(entry.target);
+            }
+          }, { rootMargin: '200px' });
+
+          previews.forEach(preview => observer.observe(preview));
+        } else {
+          previews.forEach(loadPreview);
+        }
+
+      } catch (error) {
+        console.error('Could not load manuscript metadata:', error);
+        status.textContent = 'The manuscript catalogue could not be loaded.';
+      }
+    }
+
+    function setupPageMatches(card, file, getFilters) {
+      if (!file) return;
+
+      const panel = card.querySelector('.manuscript-page-matches');
+      const status = panel.querySelector('[data-page-status]');
+      const pageLabel = panel.querySelector('label');
+      const pageSelect = panel.querySelector('select');
+      const openLink = panel.querySelector('[data-open-page]');
+      const tei = 'http://www.tei-c.org/ns/1.0';
+      const xml = 'http://www.w3.org/XML/1998/namespace';
+      let request = 0;
+
+      const tags = (node, name) => Array.from(node.getElementsByTagNameNS(tei, name));
+      const key = value => String(value ?? '').trim().toLowerCase();
+
+      async function readTEI(path) {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`${path} returned HTTP ${response.status}`);
+
+        const doc = new DOMParser().parseFromString(await response.text(), 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error(`Invalid XML: ${path}`);
+        return doc;
+      }
+
+      async function findIds(path, recordTag, getLabel, selectedValue) {
+        if (!selectedValue) return [];
+
+        const doc = await readTEI(path);
+        return tags(doc, recordTag)
+          .filter(record => key(getLabel(record)) === key(selectedValue))
+          .map(record => record.getAttributeNS(xml, 'id'))
+          .filter(Boolean);
+      }
+
+      function hasReference(node, attribute, ids) {
+        return (node.getAttribute(attribute) || '').split(/\s+/).some(
+          value => value.includes('#') && ids.includes(value.split('#').pop())
+        );
+      }
+
+      function updatePageLink() {
+        openLink.href = `viewer.html?${new URLSearchParams({ file, page: pageSelect.value })}`;
+      }
+
+      pageSelect.addEventListener('change', updatePageLink);
+
+      panel.addEventListener('toggle', async () => {
+        const currentRequest = ++request;
+        if (!panel.open) return;
+
+        const filters = getFilters();
+        const isCurrent = () => panel.open && currentRequest === request &&
+          JSON.stringify(getFilters()) === JSON.stringify(filters);
+
+        pageLabel.hidden = true;
+        openLink.hidden = true;
+        status.textContent = 'Finding matching pages…';
+
+        try {
+          const [diary, themeIds, personIds] = await Promise.all([
+            readTEI(`manuscripts/${encodeURIComponent(file)}`),
+            findIds('annotations/themes.xml', 'category', category =>
+              tags(category, 'term')[0]?.textContent, filters.theme),
+            findIds('annotations/persons.xml', 'person', person => {
+              const names = tags(person, 'persName');
+              return (names.find(name => name.getAttribute('type') === 'full') ||
+                names[0])?.textContent;
+            }, filters.figure)
+          ]);
+          if (!isCurrent()) return;
+
+          const pages = new Set();
+
+          for (const div of tags(diary, 'div')) {
+            if (!['diary-page', 'manuscript-page'].includes(div.getAttribute('type'))) continue;
+
+            const page = tags(div, 'pb')[0]?.getAttribute('n');
+            if (!page) continue;
+
+            const matchesYear = !filters.year || tags(div, 'date').some(date =>
+              date.getAttribute('when')?.slice(0, 4) === filters.year);
+            const matchesTheme = !filters.theme || tags(div, 'seg').some(seg =>
+              seg.getAttribute('type') === 'theme' && hasReference(seg, 'ana', themeIds));
+            const matchesFigure = !filters.figure || tags(div, 'persName').some(name =>
+              hasReference(name, 'ref', personIds));
+
+            if (matchesYear && matchesTheme && matchesFigure) pages.add(page);
+          }
+
+          if (!pages.size) {
+            status.textContent = 'No page references found in this transcription for these filters.';
+            return;
+          }
+
+          pageSelect.replaceChildren(...Array.from(pages, page => new Option(`Page ${page}`, page)));
+          status.textContent = `${pages.size} matching ${pages.size === 1 ? 'page' : 'pages'}.`;
+          updatePageLink();
+          pageLabel.hidden = false;
+          openLink.hidden = false;
+        } catch (error) {
+          if (!isCurrent()) return;
+          status.textContent = 'Matching pages could not be loaded.';
+          console.error(error);
+        }
+      });
+    }
+
+    function setupManuscriptFilters(rows, grid) {
+      const buttons = document.querySelectorAll('.manuscript-filter-buttons [data-filter]');
+      const dropdown = document.querySelector('#manuscript-filter-value');
+      const label = document.querySelector('#manuscript-filter-label');
+      const status = document.querySelector('#manuscript-grid-status');
+      const cards = Array.from(grid.children);
+
+      const labels = { theme: 'Theme', year: 'Year', figure: 'Figures' };
+      const allLabels = { theme: 'All themes', year: 'All years', figure: 'All figures' };
+      const selected = { theme: '', year: '', figure: '' };
+      const options = { theme: new Map(), year: new Map(), figure: new Map() };
+      let activeFilter = 'year';
+
+      function getYear(value) {
+        return Number(String(value ?? '').trim().match(/^\d{4}/)?.[0]);
+      }
+
+      function collectKeywords(values, type) {
+        return values.flatMap(value =>
+          String(value ?? '').split(/[;\n]+/).map(word => word.trim()).filter(Boolean)
+        ).map(word => {
+          const key = word.toLowerCase();
+          if (!options[type].has(key)) options[type].set(key, word);
+          return key;
+        });
+      }
+
+      const records = rows.map((row, index) => {
+        const start = getYear(row['date-start']);
+        const end = getYear(row['date-end']);
+
+        for (let year = start; year <= end; year++) {
+          options.year.set(String(year), String(year));
+        }
+
+        return {
+          card: cards[index],
+          start,
+          end,
+          themes: collectKeywords([
+            row['primary macro themes'],
+            row['secondary micro themes']
+          ], 'theme'),
+          figures: collectKeywords([row.figures], 'figure')
+        };
+      });
+
+      function updateButtons() {
+        for (const button of buttons) {
+          const type = button.dataset.filter;
+          const value = options[type].get(selected[type]);
+
+          button.setAttribute('aria-pressed', String(type === activeFilter));
+          button.textContent = value ? `${labels[type]} · ${value}` : labels[type];
+        }
+      }
+
+      function showOptions(type) {
+        activeFilter = type;
+        label.textContent = labels[type];
+
+        const entries = [...options[type]].sort(([, a], [, b]) =>
+          a.localeCompare(b, undefined, { numeric: true })
+        );
+
+        dropdown.replaceChildren(
+          new Option(allLabels[type], ''),
+          ...entries.map(([value, text]) => new Option(text, value))
+        );
+
+        dropdown.value = selected[type];
+        dropdown.disabled = false;
+        updateButtons();
+      }
+
+      function applyFilters() {
+        const year = Number(selected.year);
+        let matches = 0;
+
+        for (const record of records) {
+          const matchesYear = !selected.year || (record.start <= year && year <= record.end);
+          const matchesTheme = !selected.theme || record.themes.includes(selected.theme);
+          const matchesFigure = !selected.figure || record.figures.includes(selected.figure);
+
+          record.card.hidden = !(matchesYear && matchesTheme && matchesFigure);
+          if (!record.card.hidden) matches++;
+
+          const panel = record.card.querySelector('.manuscript-page-matches');
+          panel.open = false;
+          panel.hidden = !availableEditions[record.card.id] ||
+            !(selected.year || selected.theme || selected.figure);
+        }
+
+        status.textContent = matches === 0
+          ? 'No manuscripts match these filters.'
+          : `${matches} ${matches === 1 ? 'manuscript' : 'manuscripts'} found.`;
+      }
+
+      for (const button of buttons) {
+        button.addEventListener('click', () => showOptions(button.dataset.filter));
+      }
+
+      dropdown.addEventListener('change', () => {
+        selected[activeFilter] = dropdown.value;
+        updateButtons();
+        applyFilters();
+      });
+
+      records.forEach(({ card }) => {
+        setupPageMatches(card, availableEditions[card.id], () => ({ ...selected }));
+      });
+
+      showOptions(activeFilter);
+      applyFilters();
+    }
+
+    renderManuscriptGrid();
+  </script>
+  
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>Susan B. Anthony Diaries: places annotations</title></titleStmt>
+      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
+      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+    </fileDesc>
+  </teiHeader>
+
+  <standOff>
+    <listPlace>
+      <place xml:id="washington">
+        <placeName>Washington, D.C.</placeName>
+        <note>Anthony records the January 1877 convention there and her departure on 22 January.</note>
+      </place>
+      <place xml:id="leavenworth">
+        <placeName>Leavenworth, Kansas</placeName>
+        <note>Anthony records leaving Leavenworth for Colorado on 10 September 1877.</note>
+      </place>
+      <place xml:id="colorado">
+        <placeName>Colorado</placeName>
+        <note>Destination of Anthony's planned suffrage canvass in September 1877.</note>
+      </place>
+      <place xml:id="darlington">
+        <placeName>Darlington, Wisconsin</placeName>
+        <note>Anthony names Darlington in the entry where she records arriving tired and hearing about Stanton's lecture.</note>
+      </place>
+      <place xml:id="lebanon">
+        <placeName>Lebanon, Ohio</placeName>
+        <note>Location of the temperance gathering recorded on 17 November 1878.</note>
+      </place>
+      <place xml:id="cincinnatus">
+        <placeName>Cincinnatus, New York</placeName>
+        <note>Anthony records traveling there by sleigh on 25 December 1878.</note>
+      </place>
+    </listPlace>
+  </standOff>
+  <text><body><p>Place records for the edition.</p></body></text>
+</TEI>
