@@ -1,6 +1,8 @@
+
 const annotationFiles = Object.freeze({
   person: 'annotations/persons.xml',
   place: 'annotations/places.xml',
+  event: 'annotations/events.xml',
   theme: 'annotations/themes.xml',
   comment: 'annotations/editorial-comments.xml',
   date: 'annotations/dates.xml'
@@ -14,23 +16,13 @@ const annotationData = {};
 let manuscripts = [];
 let manuscriptIndex = 0;
 
-let originalHTML = '';
-let translationHTMLs = {};
-let currentTab = 'original';
-
+// XML loading and annotation lookup
 async function loadXML(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Failed to fetch ${path}`);
+
   const text = await response.text();
   return new window.DOMParser().parseFromString(text, 'application/xml');
-}
-
-async function loadAnnotationFile(type, path) {
-  try {
-    annotationData[type] = await loadXML(path);
-  } catch (error) {
-    console.warn(`Failed to load ${type} annotations from ${path}:`, error);
-  }
 }
 
 async function preloadAnnotationData() {
@@ -56,6 +48,7 @@ function extractDescriptionFromRef(type, ref) {
 
   if (type === 'person') {
     const persons = doc.getElementsByTagNameNS(TEI_NS, 'person');
+
     for (const person of persons) {
       if (getXmlId(person) !== id) continue;
 
@@ -63,8 +56,8 @@ function extractDescriptionFromRef(type, ref) {
         person.querySelector("persName[type='full']")?.textContent ||
         person.getElementsByTagNameNS(TEI_NS, 'persName')[0]?.textContent ||
         'No full name';
-      const epithet = person.querySelector("persName[type='epithet']")?.textContent || '';
 
+      const epithet = person.querySelector("persName[type='epithet']")?.textContent || '';
       const note = person.getElementsByTagNameNS(TEI_NS, 'note')[0]?.textContent.trim();
       const heading = epithet ? `${full}<br><em>${epithet}</em>` : full;
 
@@ -74,6 +67,7 @@ function extractDescriptionFromRef(type, ref) {
 
   if (type === 'place') {
     const places = doc.getElementsByTagNameNS(TEI_NS, 'place');
+
     for (const place of places) {
       if (getXmlId(place) !== id) continue;
 
@@ -91,6 +85,7 @@ function extractDescriptionFromRef(type, ref) {
 
   if (type === 'date') {
     const dates = doc.getElementsByTagNameNS(TEI_NS, 'date');
+
     for (const date of dates) {
       if (getXmlId(date) !== id) continue;
 
@@ -101,8 +96,21 @@ function extractDescriptionFromRef(type, ref) {
     }
   }
 
+  
+  if (type === 'event') {
+    const events = doc.getElementsByTagNameNS(TEI_NS, 'event');
+    const event = Array.from(events).find(record => getXmlId(record) === id);
+    if (!event) return ref;
+
+    const label = event.getElementsByTagNameNS(TEI_NS, 'label')[0]?.textContent.trim();
+    const summary = event.getElementsByTagNameNS(TEI_NS, 'desc')[0]?.textContent.trim();
+
+    return [label, summary].filter(Boolean).join(' — ') || ref;
+  }
+
   if (type === 'comment' || type === 'theme') {
     const categories = doc.getElementsByTagNameNS(TEI_NS, 'category');
+
     for (const category of categories) {
       if (getXmlId(category) === id) {
         return category.getElementsByTagNameNS(TEI_NS, 'catDesc')[0]?.textContent ||
@@ -114,6 +122,7 @@ function extractDescriptionFromRef(type, ref) {
   return ref;
 }
 
+// Transcription rendering
 function renderTEIText(node) {
   let html = '';
 
@@ -134,6 +143,7 @@ function renderTEIText(node) {
         const type = classMap[tag];
         const description = extractDescriptionFromRef(type, ref).replace(/"/g, '&quot;');
         const content = renderTEIText(child);
+
         html += `<span class="annotated ${type}" data-type="${type}" data-desc="${description}">${content}</span>`;
         return;
       }
@@ -154,8 +164,25 @@ function renderTEIText(node) {
           break;
 
         case 'add': {
-          const placement = child.getAttribute("place") === "above" ? " tei-add--above" : "";
+          const placement = child.getAttribute('place') === 'above' ? ' tei-add--above' : '';
           html += `<ins class="tei-add${placement}">${renderTEIText(child)}</ins>`;
+          break;
+        }
+
+        case 'rs': {
+          const content = renderTEIText(child);
+
+          if (child.getAttribute('type') === 'event' && ref) {
+            const description = extractDescriptionFromRef('event', ref)
+              .replace(/&/g, '&amp;')
+              .replace(/"/g, '&quot;')
+              .replace(/</g, '&lt;');
+
+            html += `<span class="annotated tei-event" role="button" tabindex="0" data-type="event" data-desc="${description}">${content}</span>`;
+          } else {
+            html += content;
+          }
+
           break;
         }
 
@@ -176,6 +203,7 @@ function renderTEIText(node) {
           if (ana) {
             const type = child.getAttribute('type') === 'theme' ? 'theme' : 'comment';
             const description = extractDescriptionFromRef(type, ana).replace(/"/g, '&quot;');
+
             html += `<span${xmlId ? ` id="${xmlId}"` : ''} class="annotated ${type}" data-type="${type}" data-desc="${description}">${content}</span>`;
           } else {
             html += content;
@@ -187,6 +215,7 @@ function renderTEIText(node) {
         case 'choice': {
           const correction = child.getElementsByTagNameNS(TEI_NS, 'corr')[0];
           const expansion = child.getElementsByTagNameNS(TEI_NS, 'expan')[0];
+
           html += renderTEIText(correction || expansion || child);
           break;
         }
@@ -220,16 +249,62 @@ function renderTEIText(node) {
   return html;
 }
 
+// Annotation panel
 function activateAnnotationClicks(container) {
   container.querySelectorAll('.annotated').forEach(element => {
-    element.addEventListener('click', () => {
-      const description = element.dataset.desc;
-      const type = element.dataset.type;
+    if (element.matches('.tei-event')) {
+      element.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          element.click();
+        }
+      });
+    }
 
-      document.getElementById('annotations-content').innerHTML = `
+    element.addEventListener('click', event => {
+      // Let the innermost annotation handle the click once.
+      event.stopPropagation();
+
+      const { desc: description, type } = element.dataset;
+      const panel = document.getElementById('annotations-content');
+      const label = type === 'comment' ? 'Editorial note' : type.toUpperCase();
+
+      panel.innerHTML = `
         <div class="annotation-box ${type}">
-          <strong>${type.toUpperCase()}</strong><br>${description}
-        </div>`;
+          <strong>${label}</strong><br>${type === 'event' ? '' : description}
+        </div>
+      `;
+
+      const box = panel.firstElementChild;
+
+      if (type === 'event') {
+        box.insertAdjacentText('beforeend', description);
+      }
+
+      // Start at the parent so the clicked annotation is shown only once.
+      let related = element.parentElement?.closest('.annotated[data-type][data-desc]');
+
+      while (related) {
+        const { type: relatedType, desc: relatedDescription } = related.dataset;
+
+        if (relatedDescription?.trim()) {
+          box.classList.add('has-related-annotations');
+
+          const heading = document.createElement('strong');
+          heading.textContent = relatedType === 'comment'
+            ? 'Editorial note'
+            : relatedType.toUpperCase();
+
+          box.append(document.createElement('br'), heading);
+
+          // Keep line breaks in person, place, and date descriptions.
+          for (const line of relatedDescription.split(/<br\s*\/?>/i)) {
+            box.append(document.createElement('br'), line.replace(/<\/?em>/gi, ''));
+          }
+        }
+
+        related = related.parentElement?.closest('.annotated[data-type][data-desc]');
+      }
 
       document.getElementById('annotations-box')?.classList.remove('d-none');
       document.querySelector('.transcription-box')?.classList.add('with-annotations');
@@ -242,11 +317,7 @@ function closeAnnotations() {
   document.querySelector('.transcription-box')?.classList.remove('with-annotations');
 }
 
-function applyAnnotations(container, fileName) {
-  activateAnnotationClicks(container);
-}
-
-function updateTextForPage(pageIndex, fileName) {
+function updateTextForPage(pageIndex) {
   const container = document.getElementById('transcription-content');
   const page = window.currentPages?.[pageIndex];
 
@@ -255,12 +326,8 @@ function updateTextForPage(pageIndex, fileName) {
     return;
   }
 
-  const html = renderTEIText(page.element);
-  container.innerHTML = html;
-  applyAnnotations(container, fileName);
-
-  originalHTML = html;
-  translationHTMLs = {};
+  container.innerHTML = renderTEIText(page.element);
+  activateAnnotationClicks(container);
   closeAnnotations();
 
   const image = document.getElementById('page-image');
@@ -278,6 +345,7 @@ function updateTextForPage(pageIndex, fileName) {
   }
 }
 
+// IIIF canvas matching and Mirador synch
 let viewerRequest = 0;
 let miradorWindowId = null;
 let unsubscribeMirador = null;
@@ -285,7 +353,7 @@ let unsubscribeMirador = null;
 function iiifImageKey(value) {
   if (!value) return '';
 
-  // Use the same key for a Library of Congress service URL and its image URL.
+  // Library of Congress service URL and image URL identifier matching.
   const url = decodeURIComponent(value);
   const locImage = url.match(/(mss\d+)[:/](mss\d+-\d+)[:/](\d+)/i);
 
@@ -325,7 +393,8 @@ function canvasIdsByImage(manifest) {
 function buildViewerPages(teiDoc) {
   const surfaces = new Map(
     Array.from(teiDoc.getElementsByTagNameNS(TEI_NS, 'surface'), surface => [
-      getXmlId(surface), surface.getAttribute('facs')
+      getXmlId(surface),
+      surface.getAttribute('facs')
     ])
   );
 
@@ -381,6 +450,7 @@ async function renderViewer(fileName, requestedPage = '') {
     teiDoc = await loadXML(basePath + fileName);
   } catch (error) {
     if (request !== viewerRequest) return;
+
     transcription.textContent = 'The transcription could not be loaded.';
     console.error(error);
     return;
@@ -389,9 +459,6 @@ async function renderViewer(fileName, requestedPage = '') {
   if (request !== viewerRequest) return;
 
   annotationData._teiDoc = teiDoc;
-  originalHTML = '';
-  translationHTMLs = {};
-  currentTab = 'original';
 
   const pages = buildViewerPages(teiDoc);
   window.currentPages = pages;
@@ -416,7 +483,7 @@ async function renderViewer(fileName, requestedPage = '') {
     selector.selectedIndex = index;
 
     if (index >= 0) {
-      updateTextForPage(index, fileName);
+      updateTextForPage(index);
     } else {
       transcription.replaceChildren();
     }
@@ -436,9 +503,10 @@ async function renderViewer(fileName, requestedPage = '') {
     const manifestPath = manuscript.manifest.startsWith('manifests/')
       ? `scripts/${manuscript.manifest}`
       : manuscript.manifest;
-    const manifestUrl = new URL(manifestPath, window.location.href).href;
 
+    const manifestUrl = new URL(manifestPath, window.location.href).href;
     const response = await fetch(manifestUrl, { signal: AbortSignal.timeout(10000) });
+
     if (!response.ok) throw new Error(`IIIF manifest returned HTTP ${response.status}`);
 
     const manifest = await response.json();
@@ -487,13 +555,13 @@ async function renderViewer(fileName, requestedPage = '') {
       option.disabled = !pages[index].canvasId;
     });
 
-    // Page selector → Mirador.
+    // A selection in the transcription menu changes the Mirador canvas.
     selector.onchange = () => {
       const page = pages[selector.selectedIndex];
       if (page?.canvasId) store.dispatch(actions.setCanvas(windowId, page.canvasId));
     };
 
-    // Mirador arrows and thumbnails → transcription.
+    // Mirador arrows and thumbnails change the displayed transcription.
     let lastCanvasId;
 
     const syncTranscription = () => {
@@ -511,6 +579,7 @@ async function renderViewer(fileName, requestedPage = '') {
     syncTranscription();
   } catch (error) {
     if (request !== viewerRequest) return;
+
     console.error('Mirador synchronization failed:', error);
     selector.onchange = () => showTranscription(selector.selectedIndex);
   }
@@ -518,25 +587,7 @@ async function renderViewer(fileName, requestedPage = '') {
   selector.disabled = false;
 }
 
-function formatDate(place, dateStr) {
-  const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-
-  const date = new Date(dateStr);
-
-  if (Number.isNaN(date.getTime())) {
-    return place ? `${place}, ${dateStr}` : dateStr;
-  }
-
-  const day = date.getDate();
-  const month = months[date.getMonth()];
-  const year = date.getFullYear();
-
-  return `${place}, ${day} ${month} ${year}`;
-}
-
+// Manuscript navigation and metadata
 function updateManuscriptView(index, requestedPage = '') {
   manuscriptIndex = index;
   const manuscript = manuscripts[index];
