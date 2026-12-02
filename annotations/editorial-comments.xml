@@ -2,35 +2,186 @@
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
     <fileDesc>
-      <titleStmt><title>Susan B. Anthony Diaries: editorial comments</title></titleStmt>
-      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
-      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+        <titleStmt>
+            <title>Susan B. Anthony Diaries - Annotation Resources</title>
+            <respStmt>
+                <resp>Scholarly editing and annotation</resp>
+                <name>Nazanin Fakharian</name>
+            </respStmt>
+        </titleStmt>
+
+        <publicationStmt>
+            <p>Part of the pilot digital scholarly edition of Susan B. Anthony's 1877 and 1878 diaries.</p>
+        </publicationStmt>
+
+        <sourceDesc>
+            <listBibl>
+                <head>Susan B. Anthony Papers, Library of Congress, Manuscript Division</head>
+                <bibl>
+                    <title>Susan B. Anthony's 1877 diary</title>
+                    <ref target="https://www.loc.gov/item/mss11049010/">Library of Congress catalogue record</ref>
+                </bibl>
+                <bibl>
+                    <title>Susan B. Anthony's 1878 diary</title>
+                    <ref target="https://www.loc.gov/item/mss11049011/">Library of Congress catalogue record</ref>
+                </bibl>
+            </listBibl>
+        </sourceDesc>
     </fileDesc>
     <encodingDesc>
       <classDecl>
+
         <taxonomy xml:id="editorial-comments">
-          <category xml:id="note-convention">
-            <catDesc>Anthony identifies Stanton as president of the convention and names several other participants.</catDesc>
+          
+          <category xml:id="sba-002-p027-washington-convention">
+              <catDesc>
+                  The National Woman Suffrage Association met at Lincoln Hall in
+                  Washington, D.C., on 16-17 January 1877, with Elizabeth Cady Stanton
+                  presiding. The convention call urged delegates to bring petitions
+                  supporting a federal constitutional amendment to secure women's
+                  right to vote. The petitions show how the organizers used the
+                  convention to coordinate an appeal to Congress.
+              </catDesc>
           </category>
-          <category xml:id="note-report">
-            <catDesc>Anthony records working on the convention report until 5 p.m. before leaving that evening.</catDesc>
+
+          <category xml:id="sba-002-p027-convention-ordinal">
+            <catDesc>
+                The 9 is written in heavier strokes over an earlier digit, tentatively
+                read as 8. In the following day's entry, Anthony crossed out Eighth
+                and inserted Ninth above the line.
+            </catDesc>
+          </category> 
+          
+          <category xml:id="sba-002-p027-lockwood-court">
+              <catDesc>
+                  Anthony calls Lockwood's speech excellent and identifies the Supreme
+                  Court as its subject. History of Woman Suffrage, volume III, chapter
+                  XXVIII, explains that Lockwood reviewed the Court's refusal to admit
+                  her to its bar. The Supreme Court's exhibition dates the refusal to
+                  October 1876 and her eventual admission to March 1879. The speech
+                  therefore came only a few months after the refusal.
+              </catDesc>
           </category>
-          <category xml:id="note-colorado">
-            <catDesc>Anthony gives a reason for traveling to Colorado. She plans to begin a canvass for woman suffrage.</catDesc>
+
+          <category xml:id="sba-002-p027-convention-participants">
+              <catDesc>
+                  Anthony records Gage, Blake, and Couzins as present, identifies
+                  Stanton as president, describes Lockwood speaking, and notes that
+                  Dr Mary Walker was already on the platform when she arrived.
+                  History of Woman Suffrage, volume III, chapter XXVIII, gives
+                  additional detail about the convention's committee work. It places
+                  Matilda Joslyn Gage on the resolutions committee and Lillie
+                  Devereux Blake on the finance committee.
+              </catDesc>
           </category>
+
+          <category xml:id="sba-002-p027-convention-reception">
+              <catDesc>
+                  Anthony praises the audience on 17 January but finds the speaking
+                  uneven and wonders whether her own mood shaped her reaction.
+                  In a letter dated 24 January to The Ballot-Box, Elizabeth Cady
+                  Stanton describes the convention as successful and praises the
+                  speaking. Anthony's entry records her reaction to one day.
+                  Stanton's letter gives readers a public assessment of the convention
+                  as a whole. The letter is reproduced in History of Woman Suffrage,
+                  volume III, chapter XXVIII.
+              </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p030-spencer-visit">
+              <catDesc>
+                  The crowdsourced transcription reads “Ms Spencers”. The edition
+                  reads “Mrs Spencers” by comparing the title with “Mr Sargents”
+                  a few lines below. The r has a similar shape in both titles,
+                  and the Spencer title appears to have a final s. The reference
+                  may be to Sara Andrews Spencer, who reported on petition work
+                  at the Washington convention. The diary gives only the surname.
+              </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p030-convention-report">
+              <catDesc>
+                  Anthony records working on a convention report until 5 P.M.
+                  The report likely concerns the Washington convention of 16–17
+                  January, recorded on opening 27. The entry documents writing
+                  as part of the work that followed the meeting. It gives no
+                  title, intended readership, or publication details for the report.
+              </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p030-sargent-dinner">
+              <catDesc>
+                  Anthony also mentions staying at Senator Sargent's on 16 January.
+                  The two entries show the Sargent household as a recurring point
+                  of contact during her Washington visit. The published convention
+                  account identifies Ellen Clark Sargent as a California delegate.
+                  The diary does not name the people at dinner.
+              </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p030-rochester-arrival">
+              <catDesc>
+                  Anthony records leaving Washington on the 7:40 in the evening
+                  on 22 January and arriving home in Rochester at 5 P.M. the
+                  following day. She names the Northern Central route. These
+                  entries provide departure and arrival points and times, with
+                  intermediate stops and transfers left unspecified.
+              </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p030-hannah-letters">
+              <catDesc>
+                  Letters from Anthony's sister Hannah conveyed news about her
+                  health. The diary records Anthony's response and summarizes the
+                  symptoms. The letters themselves are mentioned here, and their
+                  full contents remain unknown from this entry.
+              </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p144-registered-letter">
+            <catDesc>
+              The edition tentatively reads “lost” where the starting transcription has “last.” Anthony’s reference to “its loss” later in the sentence supports the reading. The entry records her suspicion concerning Major Shreves and her hope that another explanation would be found.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p144-colorado-canvass">
+            <catDesc>
+              Anthony records leaving Leavenworth for Colorado and plans to begin her suffrage canvass the following evening, 11 September. In the entry for that date on opening 145, she reports speaking in the railroad station waiting room at Granada.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-002-p144-granada-dyer">
+            <catDesc>
+              Anthony encloses the passage about Dyer with pen strokes. The tentative reading “copy trial” may refer to a copy of the published account of her voting trial. The entry records that Dyer gave her $10, without stating what the money was for.
+            </catDesc>
+          </category>
+          
           <category xml:id="note-missed-meeting">
-            <catDesc>Anthony hears about Stanton’s lecture from a fellow traveler and regrets missing her.</catDesc>
+            <catDesc>
+              Anthony hears about Stanton's lecture from a fellow traveler and regrets missing her.
+            </catDesc>
           </category>
+          
           <category xml:id="note-letter">
-            <catDesc>Anthony writes that Stanton’s letter did her good. She gives no details about its purpose.</catDesc>
+            <catDesc>
+              Anthony writes that Stanton's letter did her good. She gives no details about its purpose.
+            </catDesc>
           </category>
+          
           <category xml:id="note-lebanon-vote">
-            <catDesc>Anthony records a standing vote in support of woman suffrage at a temperance gathering.</catDesc>
+            <catDesc>
+              Anthony records a standing vote in support of woman suffrage at a temperance gathering.
+            </catDesc>
           </category>
+          
           <category xml:id="note-christmas-visit">
-            <catDesc>Anthony records spending two hours with Stanton during a journey that involved waiting at depots and traveling by sleigh.</catDesc>
+            <catDesc>
+              Anthony records spending two hours with Stanton during a journey that involved waiting at depots and traveling by sleigh.
+            </catDesc>
           </category>
+        
         </taxonomy>
+      
       </classDecl>
     </encodingDesc>
   </teiHeader>

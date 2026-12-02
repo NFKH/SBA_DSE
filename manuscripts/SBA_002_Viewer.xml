@@ -6,14 +6,14 @@
                 <title>Susan B. Anthony Papers: Daybook and Diaries, 1856-1906; Diaries; 1877</title>
                 <respStmt>
                     <resp>Transcription review and revision, TEI encoding, and editorial annotation</resp>
-                    <name>Nazanin Fakharian</name>
+                    <name xml:id="fakharian">Nazanin Fakharian</name>
                 </respStmt>
             </titleStmt>
             
             <publicationStmt>
                 <publisher>Unpublished scholarly edition</publisher>
                 <availability>
-                    <licence>CC Public Domain Mark 1.0</licence>
+                    <licence>CC Public Domain Mark 4.0</licence>
                 </availability>
             </publicationStmt>
             
@@ -74,7 +74,7 @@
             <samplingDecl>
                 <p>
                     Detailed annotation in this file focuses on project pages 27,
-                    30, and 144. These are the three pages from the 1877 diary
+                    30, and 144. These are the three digitized openings from the 1877 diary
                     selected for the six-page pilot. They show three aspects of
                     suffrage organizing: participation in a national convention,
                     preparation of its report, and travel to begin a canvass.
@@ -82,41 +82,18 @@
             </samplingDecl>
 
             <editorialDecl>
-                <p>
-                    The By the People volunteer transcription served as the
-                    starting text. It was aligned with the diary's page and date
-                    structure, then reviewed manually to resolve mismatches and
-                    correct transcription errors where the facsimile supported a
-                    correction. The transcription retains abbreviations and forms
-                    such as the ampersand.
-                </p>
-
-                <p>
-                    Each page is linked to its facsimile through the @facs
-                    attribute on &lt;pb&gt;. Printed date headings are encoded
-                    separately from Anthony's handwritten entries. The @when
-                    attribute records the date in ISO format, and &lt;lb/&gt;
-                    records line breaks in the transcription. Some preprinted
-                    agenda material is identified in an editorial note and omitted
-                    from the transcription.
-                </p>
-
-                <p>
-                    The current transcription uses bracketed tentative readings
-                    where a reading is offered and empty &lt;unclear/&gt; markers
-                    where no reading is given. These conventions make uncertainty
-                    visible in the transcription.
-                </p>
-
-                <p>
-                    Annotation is selective. Personal and place names are
-                    identified with &lt;persName&gt; and &lt;placeName&gt;.
-                    Thematic passages are marked with &lt;seg type="theme"&gt;
-                    and linked to a theme through @ana. Annotations identify
-                    participants such as Elizabeth Cady Stanton and Belva A.
-                    Lockwood and draw attention to activities such as writing
-                    the convention report.
-                </p>
+                <p>The edition uses the crowdsourced transcription as a starting point
+                    and checks readings against the Library of Congress facsimiles.
+                    The transcription preserves the source wording, spelling, and
+                    abbreviations. Recorded line breaks support comparison with the
+                    manuscript. Printed date headings are distinguished from handwritten
+                    entries, and the when attribute provides a machine-readable date.</p>
+                <p>Within the annotated sample, visible manuscript cancellations and
+                    additions are recorded as such. Tentative readings, illegible
+                    passages, and text supplied by the editor are distinguished in
+                    the markup. Editorial notes explain particular readings and
+                    decisions. Person, place, event, and theme annotations are
+                    selective and follow the research questions.</p>
             </editorialDecl>
         </encodingDesc>
         
@@ -732,20 +709,24 @@
                 </div>
 
                 <div type="diary-page" xml:id="SBA_002_p027">
-                    <pb n="27" facs="#canvas-027" />
+                    <pb n="27" facs="#canvas-027"/>
+
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1877-01-16" ref="#date-1877-01-16">TUESDAY, JANUARY 16, 1877.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_002_1877-01-16">
-                            <p>9th Washington National W. R<lb />Convention- Lincoln Hall- <lb /><persName ref="#stanton">Mrs. Stanton</persName> President- She &amp; self<lb />stopped at Senator Sargents -<lb />Mrs Gage, Mrs Blake, Miss Couzins<lb />present - <persName ref="#lockwood">Belva A Lockwood</persName><lb />made an excellent speech on<lb />the Supreme Court -<lb />streets very sloppy - but<lb />audiences good - Dr Mary<lb />Walker on hand first one &amp; on<lb />the platform before we arrived<lb />- AH Diddle spoke this evg -</p></div>
+                            <p><rs type="event" ref="../annotations/events.xml#nwsaconv-1877"><seg ana="#sba-002-p027-convention-ordinal"><subst><del rend="overwritten"><unclear cert="low" reason="overwriting">8</unclear></del><add place="superimposed">9</add></subst>th</seg> <placeName ref="#washington">Washington</placeName> National W. R<lb/>Convention</rs>- Lincoln Hall- <lb/><persName ref="#stanton">Mrs. Stanton</persName> President- She &amp; self<lb/>stopped at Senator Sargents -<lb/><seg ana="#sba-002-p027-convention-participants">Mrs Gage, Mrs Blake, Miss Couzins<lb/>present</seg> - <persName ref="#lockwood">Belva A Lockwood</persName><lb/><seg ana="#sba-002-p027-lockwood-court">made an excellent speech on<lb/>the Supreme Court</seg> -<lb/>streets very sloppy - but<lb/>audiences good - Dr Mary<lb/>Walker on hand first one &amp; on<lb/>the platform before we arrived<lb/>- AH Diddle spoke this evg -</p>
+                        </div>
                     </div>
+
                     <div type="day">
                         <ab type="printed-entry">
-                            <date when="1877-01-17">WEDNESDAY, JANUARY 17, 1877.</date>
+                            <date when="1877-01-17" ref="#date-1877-01-17">WEDNESDAY, JANUARY 17, 1877.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_002_1877-01-17">
-                            <p><seg ana="#note-convention">[Eighth] Ninth Washington National <lb />W. R. Convention</seg>, <lb />Boring to day - still the<lb />audiences splendid -<lb />nothing seems ordinarily<lb />pleasant to me - the <lb />speaking not equal - but<lb />it is doubtless myself</p></div>
+                            <p><seg xml:id="SBA_002_1877-01-17-convention" ana="#sba-002-p027-washington-convention"><rs type="event" ref="../annotations/events.xml#nwsaconv-1877"><subst><del rend="strikethrough">Eighth</del><add place="above">Ninth</add></subst> <placeName ref="#washington">Washington</placeName> National <lb/>W. R. Convention</rs></seg>, <lb/><seg ana="#sba-002-p027-convention-reception">Boring to day - still the<lb/>audiences splendid -<lb/>nothing seems ordinarily<lb/>pleasant to me - the <lb/>speaking not equal - but<lb/>it is doubtless myself</seg></p>
+                        </div>
                     </div>
                 </div>
 
@@ -792,14 +773,14 @@
                             <date when="1877-01-22" ref="#date-1877-01-22">MONDAY, JANUARY 22, 1877.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_002_1877-01-22">
-                            <p>Left <placeName ref="#washington"> Washington </placeName> on the <lb />7:40 - Northern Central <lb />route - this evening - <lb />went to Ms Spencers at <lb />10 &amp; <seg type="theme" ana="#political-labor">worked on Convention<lb />report until 5 P.M.</seg> then <lb />back to Mr Sargents to <lb />dinner &amp; off for home</p></div>
+                            <p><seg type="theme" ana="#mobility">Left <placeName ref="#washington">Washington</placeName> on the <lb/>7:40 - Northern Central <lb/>route - this evening</seg> - <lb/><seg ana="#sba-002-p030-spencer-visit">went to <persName ref="#spencer" cert="low"><choice><unclear>Mrs</unclear><unclear>Ms</unclear></choice> Spencers</persName> at <lb/>10</seg> &amp; <seg ana="#sba-002-p030-convention-report"><seg type="theme" ana="#political-labor">worked on Convention<lb/>report until 5 P.M.</seg></seg> then <lb/><seg ana="#sba-002-p030-sargent-dinner">back to Mr Sargents to <lb/>dinner</seg> &amp; off for home</p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
-                            <date when="1877-01-23">TUESDAY, JANUARY 23, 1877.</date>
+                            <date when="1877-01-23" ref="#date-1877-01-23">TUESDAY, JANUARY 23, 1877.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_002_1877-01-23">
-                            <p>Arrived home - <lb />Rochester - at 5 P.M. <lb />found mother feeble <lb />but bright &amp; very <lb />comfortable - Sister <lb />May looking better <lb />than last October - <lb />- The letters from <lb />sister Hannah are <lb />very discouraging - <lb />her cough &amp; hard <lb />breathing increase steady<lb />- has severe spasms so that<lb />breath &amp; power to speak stop -<lb />-It seems too cruel that she <lb />must suffer thus &amp; go down<lb />&amp; down.</p></div>
+                            <p><seg ana="#sba-002-p030-rochester-arrival"><seg type="theme" ana="#mobility">Arrived home - <lb/><placeName ref="#rochester">Rochester</placeName> - at 5 P.M.</seg></seg> <lb/>found mother feeble <lb/>but bright &amp; very <lb/>comfortable - Sister <lb/>May looking better <lb/>than last October - <lb/>- <seg ana="#sba-002-p030-hannah-letters">The letters from <lb/>sister <persName ref="#hannah-anthony-mosher">Hannah</persName> are <lb/>very discouraging</seg> - <lb/>her cough &amp; hard <lb/>breathing increase steady<lb/>- has severe spasms so that<lb/>breath &amp; power to speak stop -<lb/>-It seems too cruel that she <lb/>must suffer thus &amp; go down<lb/>&amp; down.</p></div>
                     </div>
                 </div>
 
@@ -2867,17 +2848,18 @@
                     <pb n="144" facs="#canvas-144" />
                     <div type="day">
                         <ab type="printed-entry">
-                            <date when="1877-09-09">SUNDAY, SEPTEMBER 9, 1877.</date>
+                            <date when="1877-09-09" ref="#date-1877-09-09">SUNDAY, SEPTEMBER 9, 1877.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_002_1877-09-09">
-                            <p>At Leavenworth - Rev<lb />[Mr?] L.G. Terry. the <lb />stage and Omnibus proprietor for<lb />20 years here - was buried this<lb />P.M. -- Mrs Terry left alone-<lb />not a child - they were nearest <lb />neighbors to brother J.R. in 1865<lb />- Eugene called in A.M &amp; spent<lb />the time till nearly 1 P.M. - &amp; after<lb />dinner both Frank &amp; Eugene called<lb />--no clue yet to the last registered <lb />letter -- but circumstantial evidence<lb />seems resting down against Major<lb />Shreves - but I do hope some other<lb />theory for its loss will be proved -<lb />It rained nearly all day - [Little?]<lb />susie bright &amp; [sweet?] until late <lb />in the P.M. - then high fever <lb />came on-</p></div>
+                            <p>At <placeName ref="#leavenworth">Leavenworth</placeName> - Rev<lb /><unclear>[Mr?]</unclear> L.G. Terry. the <lb />stage and Omnibus proprietor for<lb />20 years here - was buried this<lb />P.M. -- Mrs Terry left alone-<lb />not a child - they were nearest <lb />neighbors to brother J.R. in 1865<lb />- Eugene called in A.M &amp; spent<lb />the time till nearly 1 P.M. - &amp; after<lb />dinner both Frank &amp; Eugene called<lb /><seg ana="#sba-002-p144-registered-letter">--no clue yet to the <choice><sic source="#crowd-transcription">last</sic><corr resp="#n-fkh">lost</corr></choice> registered <lb />letter -- but circumstantial evidence<lb />seems resting down against Major<lb />Shreves - but I do hope some other<lb />theory for its loss will be proved</seg> -<lb />It rained nearly all day - <unclear>[Little?]</unclear> <lb />susie bright &amp; <unclear>[sweet?]</unclear> until late <lb />in the P.M. - then high fever <lb />came on-</p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
-                            <date when="1877-09-10">MONDAY, SEPTEMBER 10, 1877.</date>
+                            <date when="1877-09-10" ref="#date-1877-09-10">MONDAY, SEPTEMBER 10, 1877.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_002_1877-09-10">
-                            <p>Left - <placeName ref="#leavenworth">Leavenworth - Kan</placeName> - <lb />at 8.45 A.M. for <placeName ref="#colorado">Colorado</placeName> to<lb /><seg ana="#note-colorado">begin canvass there for women</seg><lb />suffrage - tomorrow night -<lb />Brother Eugene gave me his <lb />note from April 14 1877 - for the<lb />$600. Sister Hannah had of me<lb />during her sojourn in Kansas &amp; <lb />Colorado from Jan .[?d] 1876 - to May 11th<lb />1877 - - Little Susie B. quite ill<lb />with chills &amp; fever - a terrible<lb />disease it is - Maud not looking<lb />well either - all three were attacked <lb />with the disease just a year ago<lb />now - &amp; I fear all will be [worse?]<lb />Annie seemed pleasant<lb />but not as bird-like as most always.<lb />At Granada <unclear/>- a young <lb />man - L.R. Dyer - Fort Elliot - Texas<lb />took [copy? trial?] &amp; gave me $10. - <lb />he is a Cattle dealer --</p></div>
+                            <p>Left - <placeName ref="#leavenworth">Leavenworth - Kan</placeName> - <lb />at 8.45 A.M. for <placeName ref="#colorado">Colorado</placeName> to<lb /><seg ana="#sba-002-p144-colorado-canvass"><seg type="theme" ana="#political-labor">begin canvass there for woman<lb />suffrage</seg> - <date when="1877-09-11">tomorrow night</date></seg> -<lb />Brother Eugene gave me his <lb />note from <date when="1877-04-01">April 1st 1877</date> - for the<lb />$600. <persName ref="#hannah-anthony-mosher">Sister Hannah</persName> had of me<lb />during her sojourn in Kansas &amp; <lb />Colorado from Jan .[?d] 1876 - to May 11th<lb />1877 - - Little Susie B. quite ill<lb />with chills &amp; fever - a terrible<lb />disease it is - Maud not looking<lb />well either - all three were attacked <lb />with the disease just a year ago<lb />now - &amp; I fear all will be <unclear>[worse?]</unclear><lb />Annie seemed pleasant<lb />but not as bird-like as most always.<lb /><seg ana="#sba-002-p144-granada-dyer">At <placeName ref="#granada-colorado">Granada</placeName> <unclear/>- a young <lb />man - L.R. Dyer - Fort Elliot - Texas<lb />took <unclear>copy trial</unclear> &amp; gave me $10. - <lb />he is a Cattle dealer --</seg></p>
+                        </div>
                     </div>
                 </div>
 

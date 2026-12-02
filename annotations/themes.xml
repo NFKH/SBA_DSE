@@ -2,25 +2,53 @@
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
     <fileDesc>
-      <titleStmt><title>Susan B. Anthony Diaries: themes annotations</title></titleStmt>
-      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
-      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
+        <titleStmt>
+            <title>Susan B. Anthony Diaries - Annotation Resources</title>
+            <respStmt>
+                <resp>Scholarly editing and annotation</resp>
+                <name>Nazanin Fakharian</name>
+            </respStmt>
+        </titleStmt>
+
+        <publicationStmt>
+            <p>Part of the pilot digital scholarly edition of Susan B. Anthony's
+                1877 and 1878 diaries.</p>
+        </publicationStmt>
+
+        <sourceDesc>
+            <listBibl>
+                <head>Susan B. Anthony Papers, Library of Congress, Manuscript Division</head>
+                <bibl>
+                    <title>Susan B. Anthony's 1877 diary</title>
+                    <ref target="https://www.loc.gov/item/mss11049010/">Library of Congress catalogue record</ref>
+                </bibl>
+                <bibl>
+                    <title>Susan B. Anthony's 1878 diary</title>
+                    <ref target="https://www.loc.gov/item/mss11049011/">Library of Congress catalogue record</ref>
+                </bibl>
+            </listBibl>
+        </sourceDesc>
     </fileDesc>
     <encodingDesc>
       <classDecl>
         <taxonomy xml:id="themes">
+        
           <category xml:id="organizing">
             <catDesc><term>Suffrage organizing</term>. Collective action for voting rights, including convention leadership, public speaking at suffrage events, canvassing, and public expressions of support. The Washington convention (1877, p. 27) and the standing vote at a temperance gathering in Lebanon, Ohio (1878, p. 95), show two forms of collective action.</catDesc>
           </category>
+
           <category xml:id="political-labor">
             <catDesc><term>Political labor</term>. The work behind public advocacy, including writing reports and arranging lectures.</catDesc>
           </category>
+
           <category xml:id="mobility">
             <catDesc><term>Mobility</term>. Travel and logistics, including routes, transport, and scheduling.</catDesc>
           </category>
+
           <category xml:id="correspondence">
             <catDesc>Letters and their role in maintaining relationships while traveling.</catDesc>
           </category>
+
         </taxonomy>
       </classDecl>
     </encodingDesc>

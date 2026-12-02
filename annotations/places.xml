@@ -1,39 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
-    <fileDesc>
-      <titleStmt><title>Susan B. Anthony Diaries: places annotations</title></titleStmt>
-      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
-      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
-    </fileDesc>
-  </teiHeader>
+      <fileDesc>
+          <titleStmt>
+              <title>Susan B. Anthony Diaries - Annotation Resources</title>
+              <respStmt>
+                  <resp>Scholarly editing and annotation</resp>
+                  <name>Nazanin Fakharian</name>
+              </respStmt>
+          </titleStmt>
+
+          <publicationStmt>
+              <p>Part of the pilot digital scholarly edition of Susan B. Anthony's
+                  1877 and 1878 diaries.</p>
+          </publicationStmt>
+
+          <sourceDesc>
+              <listBibl>
+                  <head>Susan B. Anthony Papers, Library of Congress, Manuscript Division</head>
+                  <bibl>
+                      <title>Susan B. Anthony's 1877 diary</title>
+                      <ref target="https://www.loc.gov/item/mss11049010/">Library of Congress catalogue record</ref>
+                  </bibl>
+                  <bibl>
+                      <title>Susan B. Anthony's 1878 diary</title>
+                      <ref target="https://www.loc.gov/item/mss11049011/">Library of Congress catalogue record</ref>
+                  </bibl>
+              </listBibl>
+          </sourceDesc>
+      </fileDesc>
+
+      <encodingDesc>
+          <samplingDecl>
+              <p>The pilot focuses on six digitized openings selected from the
+                  1877 and 1878 diaries.</p>
+          </samplingDecl>
+
+          <editorialDecl>
+              <p>The edition follows a documentary approach. The annotation
+                  resources support identification, interpretation, and navigation
+                  while preserving the wording of the diary transcription.
+              </p>
+          </editorialDecl>
+      </encodingDesc>
+    </teiHeader>
 
   <standOff>
     <listPlace>
+
       <place xml:id="washington">
         <placeName>Washington, D.C.</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4140963/washington.html</idno>
         <note>Anthony records the January 1877 convention there and her departure on 22 January.</note>
       </place>
+
       <place xml:id="leavenworth">
         <placeName>Leavenworth, Kansas</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4274307/leavenworth.html</idno>
         <note>Anthony records leaving Leavenworth for Colorado on 10 September 1877.</note>
       </place>
+
       <place xml:id="colorado">
         <placeName>Colorado</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5417618/colorado.html</idno>
         <note>Destination of Anthony's planned suffrage canvass in September 1877.</note>
       </place>
+
+      <place xml:id="rochester">
+        <placeName>Rochester, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5007404/rochester.html</idno>
+        <note>Anthony identifies Rochester as home in her entry for 23 January 1877.</note>
+      </place>
+
+      <place xml:id="granada-colorado">
+        <placeName>Granada, Colorado</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5423544/granada.html</idno>
+        <note>Anthony reports speaking in the railroad station waiting room here on 11 September 1877.</note>
+      </place>
+
       <place xml:id="darlington">
         <placeName>Darlington, Wisconsin</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4576323/darlington.html</idno>
         <note>Anthony names Darlington in the entry where she records arriving tired and hearing about Stanton's lecture.</note>
       </place>
+
       <place xml:id="lebanon">
         <placeName>Lebanon, Ohio</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5197536/lebanon.html</idno>
         <note>Location of the temperance gathering recorded on 17 November 1878.</note>
       </place>
+
       <place xml:id="cincinnatus">
         <placeName>Cincinnatus, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5112720/cincinnatus.html</idno>
         <note>Anthony records traveling there by sleigh on 25 December 1878.</note>
       </place>
+
     </listPlace>
   </standOff>
   <text><body><p>Place records for the edition.</p></body></text>

@@ -1,23 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
-    <fileDesc>
-      <titleStmt><title>Susan B. Anthony Diaries: persons annotations</title></titleStmt>
-      <publicationStmt><p>Susan B. Anthony Diaries digital edition</p></publicationStmt>
-      <sourceDesc><p>Selected entries from the 1877 and 1878 diaries.</p></sourceDesc>
-    </fileDesc>
-  </teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Susan B. Anthony Diaries - Annotation Resources</title>
+                <respStmt>
+                    <resp>Scholarly editing and annotation</resp>
+                    <name xml:id="n-fkh">Nazanin Fakharian</name>
+                </respStmt>
+            </titleStmt>
+
+            <publicationStmt>
+                <p>Part of the pilot digital scholarly edition of Susan B. Anthony's
+                    1877 and 1878 diaries.</p>
+            </publicationStmt>
+
+            <sourceDesc>
+                <listBibl>
+                    <head>Susan B. Anthony Papers, Library of Congress, Manuscript Division</head>
+                    <bibl>
+                        <title>Susan B. Anthony's 1877 diary</title>
+                        <ref target="https://www.loc.gov/item/mss11049010/">Library of Congress catalogue record</ref>
+                    </bibl>
+                    <bibl>
+                        <title>Susan B. Anthony's 1878 diary</title>
+                        <ref target="https://www.loc.gov/item/mss11049011/">Library of Congress catalogue record</ref>
+                    </bibl>
+                </listBibl>
+            </sourceDesc>
+        </fileDesc>
+
+        <encodingDesc>
+            <samplingDecl>
+                <p>The pilot focuses on six digitized openings selected from the
+                    1877 and 1878 diaries.</p>
+            </samplingDecl>
+
+            <editorialDecl>
+                <p>The edition follows a documentary approach. The annotation
+                    resources support identification, interpretation, and navigation
+                    while preserving the wording of the diary transcription.
+                </p>
+            </editorialDecl>
+        </encodingDesc>
+    </teiHeader>
 
   <standOff>
     <listPerson>
       <person xml:id="stanton">
         <persName>Elizabeth Cady Stanton</persName>
+        <idno type="VIAF">https://viaf.org/viaf/22937739/</idno>
         <note>Anthony names Stanton as convention president in January 1877. The selected 1878 entries record a missed encounter, a letter, and a visit.</note>
       </person>
+
       <person xml:id="lockwood">
         <persName>Belva A. Lockwood</persName>
+        <idno type="VIAF">https://viaf.org/viaf/364149066367065600773/</idno>
         <note>Anthony records that Lockwood spoke on the Supreme Court at the January 1877 convention.</note>
       </person>
+
+      <person xml:id="spencer">
+        <persName>Sara Andrews Spencer</persName>
+        <idno type="VIAF">http://viaf.org/viaf/54010390/</idno>
+        <note>
+            Spencer chaired the congressional committee and reported on petition
+            work at the January 1877 Washington convention. This person was born Sara Jane Andrews. If the reading of "Mrs" is correct, she is a possible
+            identification for “Mrs Spencers” in Anthony's 22 January, 1877 entry.
+        </note>
+      </person>
+
+      <person xml:id="hannah-anthony-mosher">
+        <persName>Hannah L. Anthony Mosher</persName>
+          <note>
+              Susan B. Anthony's sister. On 23 January 1877, Anthony records
+              receiving discouraging news about Hannah's health through letters.
+              On 10 September 1877, she mentions Hannah again in connection with
+              money and a stay in Kansas and Colorado.
+          </note>
+      </person>
+
     </listPerson>
   </standOff>
   <text><body><p>Person records for the edition.</p></body></text>
