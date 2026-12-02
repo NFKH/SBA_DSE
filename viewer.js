@@ -123,6 +123,45 @@ function extractDescriptionFromRef(type, ref) {
 }
 
 // Transcription rendering
+function findViafUrl(ref) {
+  const people = annotationData.person?.getElementsByTagNameNS(TEI_NS, 'person') ?? [];
+  const personId = ref.split('#').pop();
+  const person = Array.from(people).find(record => getXmlId(record) === personId);
+  const identifiers = person?.getElementsByTagNameNS(TEI_NS, 'idno') ?? [];
+  const viaf = Array.from(identifiers).find(idno => idno.getAttribute('type') === 'VIAF');
+  const url = viaf?.textContent.trim() ?? '';
+
+  return /^https:\/\/viaf\.org\/(?:en\/)?viaf\/\d+\/?$/.test(url) ? url : '';
+}
+
+function appendAuthorityLink(box, element) {
+  const { type, entityRef } = element.dataset;
+  if (!entityRef || !['person', 'place'].includes(type)) return;
+
+  const authority = type === 'person' ? 'VIAF' : 'GeoNames';
+  const id = decodeURIComponent(entityRef).split('#').pop();
+
+  const records = annotationData[type]?.getElementsByTagNameNS(TEI_NS, type) ?? [];
+  const record = Array.from(records).find(item => getXmlId(item) === id);
+  const identifiers = record?.getElementsByTagNameNS(TEI_NS, 'idno') ?? [];
+  const identifier = Array.from(identifiers).find(item => item.getAttribute('type') === authority);
+  const url = identifier?.textContent.trim() ?? '';
+
+  const pattern = type === 'person'
+    ? /^https:\/\/viaf\.org\/(?:en\/)?viaf\/\d+\/?$/
+    : /^https:\/\/(?:(?:www|sws)\.)?geonames\.org\/\d+(?:\/[a-z0-9-]+\.html)?\/?$/i;
+
+  if (!pattern.test(url)) return;
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = `View ${authority} record`;
+
+  box.append(document.createElement('br'), link);
+}
+
 function renderTEIText(node) {
   let html = '';
 
@@ -143,8 +182,11 @@ function renderTEIText(node) {
         const type = classMap[tag];
         const description = extractDescriptionFromRef(type, ref).replace(/"/g, '&quot;');
         const content = renderTEIText(child);
+        const entityRef = ['person', 'place'].includes(type)
+          ? ` data-entity-ref="${encodeURIComponent(ref)}"`
+          : '';
 
-        html += `<span class="annotated ${type}" data-type="${type}" data-desc="${description}">${content}</span>`;
+        html += `<span class="annotated ${type}" data-type="${type}" data-desc="${description}"${entityRef}>${content}</span>`;
         return;
       }
 
@@ -281,7 +323,10 @@ function activateAnnotationClicks(container) {
         box.insertAdjacentText('beforeend', description);
       }
 
-      // Start at the parent so the clicked annotation is shown only once.
+      // Show the authority link for the annotation that was clicked.
+      appendAuthorityLink(box, element);
+
+      // Then show any enclosing annotations.
       let related = element.parentElement?.closest('.annotated[data-type][data-desc]');
 
       while (related) {
@@ -301,8 +346,9 @@ function activateAnnotationClicks(container) {
           for (const line of relatedDescription.split(/<br\s*\/?>/i)) {
             box.append(document.createElement('br'), line.replace(/<\/?em>/gi, ''));
           }
+          appendAuthorityLink(box, related);
         }
-
+        
         related = related.parentElement?.closest('.annotated[data-type][data-desc]');
       }
 
