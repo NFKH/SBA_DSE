@@ -646,6 +646,10 @@ body.viewer-page {
   margin-inline-start: 0.3em;
 }
 
+.tei-transcription-choice {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+
 /* Annotation cards and fallback hover colors */
 
 .annotation-box {

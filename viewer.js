@@ -255,9 +255,22 @@ function renderTEIText(node) {
         }
 
         case 'choice': {
+          const readings = Array.from(child.children);
+          const previous = readings.find(reading =>
+            reading.localName === 'sic' &&
+            reading.getAttribute('source') === '#crowd-transcription'
+          );
+          const corrected = readings.find(reading => reading.localName === 'corr');
+
+          if (previous && corrected) {
+            html += `<span class="tei-transcription-choice">`
+              + `<small>${renderTEIText(previous)} (crowdsourced)</small> → `
+              + `${renderTEIText(corrected)}</span>`;
+            break;
+          }
+
           const correction = child.getElementsByTagNameNS(TEI_NS, 'corr')[0];
           const expansion = child.getElementsByTagNameNS(TEI_NS, 'expan')[0];
-
           html += renderTEIText(correction || expansion || child);
           break;
         }
