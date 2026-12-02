@@ -56,101 +56,90 @@
                 <li><a href="#entities">8. Named Entities</a></li>
                 <li><a href="#physical">9. Material Features</a></li>
                 <li><a href="#themes">10. Thematic Tagging</a></li>
-                <li><a href="#editorial">11. Editorial Principles</a></li>
-                <li><a href="#tech">12. Technologies</a></li>
-                <li><a href="#reproducibility">13. Reproducibility</a></li>
-                <li><a href="#conclusion">14. Conclusion</a></li>
+                <li><a href="#tech">11. Technologies</a></li>
+                <li><a href="#reproducibility">12. Reproducibility</a></li>
+                <li><a href="#conclusion">13. Conclusion</a></li>
             </ul>
         </aside>
 
         <main class="doc-content">
           
             <section id="intro">
-                <h2>1. Introduction</h2>
-                <p><em>The Susan B. Anthony Diaries</em> project is a selective, facsimile-linked edition of Anthony's diaries. Its source is the Daybook and Diaries, 1856-1906 series in the Susan B. Anthony Papers at the Library of Congress. The project catalogue covers 26 manuscripts. The current pilot contains six annotated pages from 1877 and 1878, selected within a research project that also considers the 1888 diary.</p>  
-                <p>The edition brings together digital facsimiles, TEI-encoded transcriptions, and selective semantic annotation to examine how Susan B. Anthony's diaries record the everyday work of suffrage organizing.</p> 
-                <p>Six selected pages serve as a pilot for testing the transcription and annotation methods and for exploring the following research questions.</p> 
-                <div class="table-responsive">
-                  <table class="table table-striped">
-                    <caption>Six diary pages selected for the pilot edition</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Project ID</th>
-                        <th scope="col">Diary</th>
-                        <th scope="col">Project page</th>
-                        <th scope="col">Entry date or dates</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><code>SBA_002</code></td>
-                        <td>1877</td>
-                        <td>27</td>
-                        <td><time datetime="1877-01-16">16 January 1877</time></td>
-                      </tr>
-                      <tr>
-                        <td><code>SBA_002</code></td>
-                        <td>1877</td>
-                        <td>30</td>
-                        <td><time datetime="1877-01-22">22 January 1877</time></td>
-                      </tr>
-                      <tr>
-                        <td><code>SBA_002</code></td>
-                        <td>1877</td>
-                        <td>144</td>
-                        <td><time datetime="1877-09-10">10 September 1877</time></td>
-                      </tr>
-                      <tr>
-                        <td><code>SBA_001</code></td>
-                        <td>1878</td>
-                        <td>26</td>
-                        <td><time datetime="1878-02-14">14 February 1878</time></td>
-                      </tr>
-                      <tr>
-                        <td><code>SBA_001</code></td>
-                        <td>1878</td>
-                        <td>95</td>
-                        <td>15-17 November 1878</td>
-                      </tr>
-                      <tr>
-                        <td><code>SBA_001</code></td>
-                        <td>1878</td>
-                        <td>105</td>
-                        <td><time datetime="1878-12-25">25 December 1878</time></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>       
-                
-                <h3 id="research-questions-heading">Research Questions</h3>
+              <h2>1. Introduction</h2>
 
-                <p>
-                  The edition explores three research questions through close reading and
-                  selective TEI annotation of six selected pages from Susan B. Anthony's diaries.
-                </p>
+              <p>
+                This project is a <strong>pilot digital scholarly edition of Susan B.
+                Anthony's 1877 and 1878 diaries, using a documentary approach</strong>.
+                Each diary is edited from its own manuscript, and its transcription
+                is linked to the corresponding Library of Congress facsimile. The
+                documentary approach takes the individual manuscript as the basis
+                for editorial decisions and makes the relationship between image,
+                transcription, and editorial intervention explicit. 
+                <cite><a href="https://doi.org/10.1093/llc/fqr033">Elena Pierazzo, “A Rationale of Digital Documentary Editions”</a></cite>.
+              </p>
 
-                <ol>
-                  <ul>
-                    <p><strong>RQ1. What forms of political labor does Anthony record in her daily entries?</strong></p>
-                    <p>
-                      documenting how Anthony records activities such as drafting speeches, arranging travel, exchanging letters, and coordinating with collaborators alongside family matters and other everyday concerns.
-                    </p>
-                  </ul>
-                  <ul>
-                    <p><strong>RQ2. How do travel and correspondence connect the people and places involved in suffrage organizing?</strong></p>
-                    <p>
-                      linking people, places, dates, and events, then comparing those references with the facsimiles and other historical sources to identify entries to trace whom Anthony met or wrote to, which places were involved, and how those interactions relate to her organizing work.
-                    </p>
-                  </ul>
-                  <ul>
-                    <p><strong>RQ3. How does semantic annotation help readers trace these connections, and where do uncertain readings limit interpretation?</strong></p>
-                    <p>
-                      focusing on the annotated references that can be followed across the selected entries. comparing uncertain readings with the facsimiles to identify where an unclear name, place, or phrase leaves
-                      a connection tentative.
-                    </p>
-                  </ul>
-                </ol>
-                
+              <p>
+                The annotation covers six digitized openings, three from each
+                diary. An opening is the pair of facing pages shown in one scan.
+                Individual passages are cited by diary year, project opening number,
+                and entry date, for example <cite>1877 diary, opening 27, 17 January
+                1877</cite>. The Manuscript Index describes the broader collection
+                of 26 catalogue items.
+              </p>
+              <div class="table-responsive">
+                <table id="pilot-openings" class="table table-striped">
+                  <caption>
+                    Six digitized openings selected for detailed annotation.
+                    The dates identify the entries discussed in the pilot.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Project ID</th>
+                      <th scope="col">Diary</th>
+                      <th scope="col">Opening</th>
+                      <th scope="col">Entry date or dates</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>SBA_002</code></td>
+                      <td>1877</td>
+                      <td><a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=27">Opening 27</a></td>
+                      <td>16 and 17 January 1877</td>
+                    </tr>
+                    <tr>
+                      <td><code>SBA_002</code></td>
+                      <td>1877</td>
+                      <td><a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=30">Opening 30</a></td>
+                      <td>22 January 1877</td>
+                    </tr>
+                    <tr>
+                      <td><code>SBA_002</code></td>
+                      <td>1877</td>
+                      <td><a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=144">Opening 144</a></td>
+                      <td>10 September 1877</td>
+                    </tr>
+                    <tr>
+                      <td><code>SBA_001</code></td>
+                      <td>1878</td>
+                      <td><a href="viewer.html?file=SBA_001_Viewer.xml&amp;page=26">Opening 26</a></td>
+                      <td>14 February 1878</td>
+                    </tr>
+                    <tr>
+                      <td><code>SBA_001</code></td>
+                      <td>1878</td>
+                      <td><a href="viewer.html?file=SBA_001_Viewer.xml&amp;page=95">Opening 95</a></td>
+                      <td>15-17 November 1878</td>
+                    </tr>
+                    <tr>
+                      <td><code>SBA_001</code></td>
+                      <td>1878</td>
+                      <td><a href="viewer.html?file=SBA_001_Viewer.xml&amp;page=105">Opening 105</a></td>
+                      <td>25 December 1878</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             <section id="structure">
@@ -168,103 +157,60 @@
                 <h2>3. TEI Header and Metadata</h2>
                 <p>The <code>&lt;teiHeader&gt;</code> documents the provenance and editorial responsibility of each TEI file. The metadata model records the diary title and year, Susan B. Anthony as author, the project item identifier, the holding institution and archival reference, and the relationship between the manuscript, digital facsimile, crowdsourced transcription, and edited text.</p>
                 <p>The <code>&lt;fileDesc&gt;</code> identifies the edition and its source. </p>
-                <p>The <code>&lt;sourceDesc&gt;</code> refers to the Library of Congress item and credits the volunteer transcription used as the starting text.The <code>&lt;bibl&gt;</code> explains how the volunteer transcription was adapted for this edition.</p>
+                <p>The <code>&lt;sourceDesc&gt;</code> refers to the Library of Congress item and credits the volunteer transcription used as the starting text.The <code>&lt;bibl&gt;</code> explains how the volunteer transcription was adapted for this edition.<a href="https://www.loc.gov/item/2020445591/">Library of Congress transcription dataset</a>.</p>
                 <p>The <code>&lt;editorialDecl&gt;</code> records
                 which features of the source are retained, how uncertain readings and editorial
                 changes are marked, and what information is annotated. It also explains how
                 the XML distinguishes manuscript pages, printed date headings, and handwritten
                 entries.</p>
-                <p>The <code>&lt;samplingDecl&gt;</code> can identify the pages selected for detailed annotation and explain how they were chosen. The archival record and IIIF manifest describe the full diary.</p>
+                <p>The <code>&lt;samplingDecl&gt;</code> can identify the pages selected for detailed annotation and explain how they were chosen.</p>
             </section>
 
             <section id="encoding">
-              <h2>4. Textual Encoding and Editorial Conventions</h2>
+              <h2>4. Textual Encoding and Diary Structure</h2>
 
               <p>
-                The edition uses the Library of Congress <em>By the People</em> volunteer
-                transcription as its starting text. The transcription was aligned with the
-                printed dates in the 1877 and 1878 diaries and then reviewed manually to
-                resolve mismatches and correct readings where the facsimiles supported a
-                correction. The transcription retains forms such as abbreviations and
-                ampersands. Some preprinted agenda material is omitted, with an editorial
-                note identifying the omission.
+                The transcription policy preserves source wording, spelling, and
+                abbreviations. Line breaks and visible manuscript revisions are
+                recorded where checked against the scan. Printed date headings and
+                handwritten entries are encoded separately. The date heading keeps
+                its displayed wording, while <code>@when</code> supplies a
+                machine-readable date. Standard names in the indexes support
+                discovery while preserving forms such as “Mrs. Stanton” in the
+                transcription.
               </p>
 
               <p>
-                Each manuscript page is encoded as a <code>&lt;div type="diary-page"&gt;</code>
-                and linked to its facsimile through <code>@facs</code> on <code>&lt;pb&gt;</code>.
-                A single page can contain several dated sections. Each section separates the
-                printed heading, encoded with <code>&lt;date when="…"&gt;</code>, from
-                Anthony's handwritten text, held in a <code>&lt;div type="diary-entry"&gt;</code>.
-                The <code>&lt;lb/&gt;</code> element records line breaks within the transcription.
+                A dated space is described as blank when the facsimile confirms that
+                it contains no writing. If a neighboring entry extends into that
+                space, the transcription keeps the continuation with its originating
+                entry and an editorial note can explain the layout. If the relevant
+                part of the scan is missing or unavailable, the note records the
+                limits of the evidence.
               </p>
 
-              <h3>Editorial Tags</h3>
+              <ul>
+                <li>
+                  <code>&lt;unclear&gt;</code> encloses a tentative reading based on
+                  marks the transcriber can make out.
+                </li>
+                <li>
+                  <code>&lt;gap reason="illegible"/&gt;</code> marks visible writing
+                  for which the transcriber can offer no reading.
+                </li>
+                <li>
+                  <code>&lt;supplied&gt;</code> identifies wording the editor
+                  reconstructs where the source text is missing or unreadable.
+                  An editorial note can explain the basis for the reconstruction.
+                </li>
+              </ul>
 
               <p>
-                The current files use bracketed guesses and empty <code>&lt;unclear/&gt;</code>
-                markers. The conventions below specify how the six-page pilot will
-                distinguish a tentative reading, unreadable writing, a change visible in
-                the manuscript, and text supplied by the editor. Editorial notes and
-                selective annotations are already used in the edition.
-              </p>
-
-              <div class="table-responsive">
-                <table class="table table-striped">
-                  <caption>Editorial markup used or planned for the pilot edition</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Feature</th>
-                      <th scope="col">TEI markup</th>
-                      <th scope="col">Editorial decision</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Tentative reading</th>
-                      <td><code>&lt;unclear&gt;…&lt;/unclear&gt;</code></td>
-                      <td>Encloses the letters or words the transcriber can read only tentatively.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Illegible writing</th>
-                      <td><code>&lt;gap reason="illegible"/&gt;</code></td>
-                      <td>Marks writing for which the transcriber cannot offer a reading.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Deletion in the manuscript</th>
-                      <td><code>&lt;del rend="strikethrough"&gt;…&lt;/del&gt;</code></td>
-                      <td>Records wording visibly crossed out in the manuscript. The
-                          <code>@rend</code> attribute describes how it was cancelled.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Insertion in the manuscript</th>
-                      <td><code>&lt;add place="above"&gt;…&lt;/add&gt;</code></td>
-                      <td>Records wording inserted in the manuscript. The value
-                          <code>above</code> applies when the insertion appears above the line.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Text supplied by the editor</th>
-                      <td><code>&lt;supplied&gt;…&lt;/supplied&gt;</code></td>
-                      <td>Identifies wording the editor supplies where the manuscript text
-                          is missing or unreadable.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Editorial explanation</th>
-                      <td><code>&lt;note type="editorial"&gt;…&lt;/note&gt;</code></td>
-                      <td>Explains how a passage or page was treated, including cases where
-                          preprinted agenda material was omitted.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <p>
-                Selective semantic annotation supports the research questions. Personal
-                and place names are marked with <code>&lt;persName&gt;</code> and
-                <code>&lt;placeName&gt;</code>. Passages relevant to suffrage organizing,
-                political labor, or mobility are marked with
-                <code>&lt;seg type="theme"&gt;</code> and linked to the relevant theme
-                through <code>@ana</code>. 
+                These conventions draw on Marjorie Burghart’s DEMM chapters on
+                structure and transcription and on the TEI P5 guidance for
+                representing primary sources.
+                <cite><a href="https://digitalmanuscripts.history.qmul.ac.uk/digital-editing-of-medieval-texts-a-textbook/">Burghart, “Structure and Layout” and “Transcription or Diplomatic Edition”</a></cite>.
+                <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html">TEI P5, “Representation of Primary Sources”</a></cite>.
               </p>
             </section>
 
@@ -348,104 +294,91 @@
             <section id="annotations">
               <h2>6. Annotation and Semantic Layers</h2>
 
+              <ul>
+                <li>
+                  <strong>Documentary markup</strong> records features of the source,
+                  including opening boundaries, printed dates, line breaks, and
+                  checked manuscript revisions.
+                </li>
+                <li>
+                  <strong>Entity and event identification</strong> connects a mention
+                  to a person, place, or event. The entries for 16 and 17 January
+                  1877 both refer to the Washington convention. Each mention can
+                  point to the same event record while remaining attached to its
+                  own dated entry. <a href="#pilot-openings">1877 diary, opening 27, 16 and 17 January 1877</a>.
+                </li>
+                <li>
+                  <strong>Thematic annotation</strong> applies a reusable analytical
+                  category to a passage. For example, “political labor” can be
+                  applied to Anthony’s account of preparing the convention report
+                  and to other passages that record work for the movement.
+                  <a href="#pilot-openings">1877 diary, opening 30, 22 January 1877</a>.
+                </li>
+                <li>
+                  <strong>Editorial notes</strong> explain a specific reading,
+                  identification, or editorial decision. A note can cite the scan
+                  or another source that supports its explanation.
+                </li>
+              </ul>
+
               <p>
-                The pilot combines <strong>structural markup</strong> and
-                <strong>selective semantic annotation</strong>. Structural markup
-                identifies page boundaries and dates. Semantic annotation marks
-                references to people and places, as well as passages relevant to the
-                research questions. Editorial comments explain uncertain readings or
-                decisions about how the text and its structure are represented.
+                Inline tags identify the words or passages being annotated.
+                Separate XML records let an identification, thematic definition,
+                or note be maintained independently of the transcription and
+                reused where appropriate. This follows Shillingsburg’s principle
+                of maintaining scholarly enhancements separately from the base text.
+                <cite><a href="https://ecommons.luc.edu/ctsdh_pubs/4/">Peter Shillingsburg, “Development Principles for Virtual Archives and Editions,” principles 3-4</a></cite>.
               </p>
 
               <p>
-                Inline elements such as <code>&lt;persName&gt;</code>,
-                <code>&lt;placeName&gt;</code>, and <code>&lt;date&gt;</code> mark the
-                words or dates where they appear in the transcription. A passage can
-                also be marked with <code>&lt;seg&gt;</code> and linked to a theme
-                through <code>@ana</code>.
-              </p>
-
-              <p>
-                Separate XML resources hold records for people and places, thematic
-                definitions, and editorial notes. The inline markup identifies the
-                exact mention or passage. The linked record provides an identification
-                or explanation that can be reused when the reference appears again.
-              </p>
-
-              <p>
-                The proposed research model also includes
-                <code>&lt;rs type="event"&gt;</code> and
-                <code>&lt;rs type="activity"&gt;</code>. The final  XML will
-                map the events and activities mentioned in the diaries, and link them to the people and places involved. This will allow readers to trace the connections between Anthony's daily work and the broader suffrage movement.
+                The annotation is selective and serves three research questions.
+                The convention report documents political labor. The departure
+                for Colorado and the mention of a letter from Stanton provide
+                different evidence for tracing travel and correspondence. The
+                diary records that Anthony received a letter, and the annotation
+                can identify the named correspondent. The diary passage supplies
+                evidence of the mention itself. Linking repeated mentions of the
+                Washington convention shows what annotation can make traceable
+                across entries, while an uncertain reading can limit an identification.
+                <a href="#pilot-openings">1877 diary, openings 27, 30, and 144, 16-17 January, 22 January, and 10 September 1877; 1878 diary, opening 95, 15 November 1878</a>.
               </p>
             </section>
 
             <section id="transcription">
               <h2>7. From Crowdsourced Transcription to TEI</h2>
 
+              <h3>Preparing and Aligning the Text</h3>
               <p>
-                The 1877 and 1878 diary transcriptions began with text produced by
-                volunteers through the Library of Congress <em>By the People</em>
-                program. I used Python notebooks to place the texts into a prepared TEI
-                structure, then reviewed the resulting XML against the facsimiles. The
-                automation handled the initial placement of the text. The facsimiles
-                guided decisions about page boundaries, unclear handwriting, and
-                corrections to the source transcription.
+                The volunteer transcription was kept as a plain-text source.
+                A prepared TEI file supplied the opening divisions, printed date
+                headings, and containers for the handwritten entries. The Python
+                notebook used the ordered date headings in the TEI to locate
+                corresponding passages in the plain text. It normalized headings
+                for matching and retained their displayed wording in the edition.
+                Short or repeated headings and uncertain boundaries were reviewed
+                manually against the scans.
               </p>
 
-              <h3>Preparing the Source Text and the TEI Structure</h3>
+              <h3>Correcting a Transcription and Recording a Manuscript Revision</h3>
               <p>
-                I kept the volunteer transcription as a separate plain-text file,
-                such as <code>SBA_001_text.txt</code> for the 1878 diary. I then prepared
-                a TEI file, <code>SBA_001_diary-content.xml</code>, with page divisions,
-                printed date headings, and empty containers for Anthony's handwritten
-                entries. This gave the notebook an ordered list of dates and a place
-                to put the text for each day. The page divisions also linked the
-                transcription to the facsimiles described in Section 5.
+                When the scan confirms that the crowdsourced text misread the
+                manuscript, the revised transcription gives the verified reading
+                and the editorial history records the intervention. A cancellation
+                or insertion visible in the manuscript is part of the documentary
+                evidence. It is encoded with <code>&lt;del&gt;</code> or
+                <code>&lt;add&gt;</code>. When the insertion replaces the cancelled
+                wording, <code>&lt;subst&gt;</code> groups the two.
+                <cite><a href="https://digitalmanuscripts.history.qmul.ac.uk/wp-content/uploads/2017/09/02-Transcription-MB.pdf">Marjorie Burghart, “Transcription or Diplomatic Edition”</a></cite>.
+                <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html">TEI P5, “subst”</a></cite>.
               </p>
 
-              <h3>Matching Dates and Populating the Entries</h3>
               <p>
-                The notebook read the expected date headings from the TEI and searched
-                for their counterparts in the plain-text transcription. It normalized
-                the headings for matching while keeping the displayed date wording in
-                the XML. The expected sequence helped distinguish short or repeated
-                headings. Once two consecutive date headings were matched, the text
-                between them was assigned to the earlier date's diary entry. Line
-                breaks within the entry were encoded as <code>&lt;lb/&gt;</code>.
-                The result for the 1878 diary was saved as
-                <code>SBA_001_diary_autopopulated.xml</code>.
+                In the entry for 17 January 1877, “Eighth” is crossed out and “Ninth”
+                is written above it. The encoding below preserves both readings and
+                their relationship. <a href="https://tile.loc.gov/image-services/iiif/service:mss:mss11049:mss11049-002:00435/full/full/0/default.jpg">Library of Congress scan, 1877 diary, opening 27, 17 January 1877</a>.
               </p>
 
-              <h3>Checking the Alignment Against the Facsimiles</h3>
-              <p>
-                Short headings, repeated headings, and dates the notebook could
-                not match reliably required manual review. I checked whether each
-                passage belonged to the assigned date and whether each dated entry
-                appeared on the correct manuscript page. For example, project page 95
-                of the 1878 diary contains three dated sections, 15-17 November,
-                on a single facsimile. The TEI therefore groups all three entries
-                inside one page division while giving each day its own date and
-                entry identifier.
-              </p>
-
-              <h3>Revising the Transcription and Adding Annotations</h3>
-              <p>
-                In the manual pass, I reassigned misplaced text, reviewed apparent
-                transcription errors against the images, and marked readings that
-                remained uncertain. A blank day and an unreadable passage required
-                different treatment. For example, the 20 April 1878 entry includes
-                an editorial note recording that the corresponding space in the
-                manuscript is blank.
-              </p>
-              <p>
-                The manually revised 1878 file was saved as
-                <code>SBA_001_diary_manual_fill.xml</code>. Detailed semantic
-                annotation focused on six selected pages, three from each diary.
-                On those pages, I marked selected people, places, and passages
-                relevant to the research questions using the approach described
-                in Section 6.
-              </p>
+              <pre><code>&lt;subst&gt;&lt;del rend="strikethrough"&gt;Eighth&lt;/del&gt;&lt;add place="above"&gt;Ninth&lt;/add&gt;&lt;/subst&gt;</code></pre>
             </section>
 
             <section id="entities">
@@ -666,71 +599,39 @@
               </p>
             </section>
 
-            <section id="editorial">
-              <h2>11. Editorial Principles</h2>
-
-              <p>
-                The edition keeps the wording of the transcription visible when
-                identifying people, places, or themes. For example, “Mrs. Stanton”
-                remains in the entry, while the linked person record identifies her
-                as Elizabeth Cady Stanton. The facsimile lets readers check a reading
-                or examine details of the manuscript page, and editorial notes explain
-                decisions that affect how the text is read.
-              </p>
-
-              <p>
-                Detailed annotation covers six selected pages, three from each diary.
-                These pages show how individual entries can be read as evidence of
-                organizing, political labor, and travel. A comparison of how frequently
-                these activities appear, or how they change over time, would require
-                a larger sample annotated according to the same criteria.
-              </p>
-            </section>
-
             <section id="tech">
-              <h2>12. Technologies, Manuscript Index, and Search</h2>
+              <h2>11. Technologies, Manuscript Index, and Search</h2>
 
               <p>
-                The website brings together three kinds of material. TEI XML stores
-                the transcription and annotations. IIIF manifests identify the
-                facsimiles used by the viewer. JSON records carry catalogue metadata
-                derived from the project worksheet. JavaScript loads these resources
-                into the manuscript index and viewer.
-              </p>
-
-              <h3>Searching and Filtering the Manuscript Index</h3>
-              <p>
-                The <a href="manuscripts-index.html">Manuscript Index</a> is the
-                catalogue entry point for the 26 items recorded in the project.
-                Readers can use the search fields to narrow the displayed records
-                by year, place, and theme. The fields work together, so a record
-                must match each active filter. This search uses catalogue metadata.
-                A theme match therefore points to a relevant manuscript record
-                rather than to every occurrence of that theme in its transcription.
+                The <a href="manuscripts-index.html">Manuscript Index</a> provides
+                catalogue-level search and filtering. Its keywords describe
+                manuscript records. A match identifies a diary associated with a
+                catalogue subject. The <a href="viewer.html">viewer</a> provides
+                a second route through the facsimile and transcription. Its
+                <strong>Page</strong> control navigates the scan sequence, and a
+                viewer URL can specify a diary and an opening number.
               </p>
 
               <p>
-                The revised filter design uses Year, Theme, and Figures controls.
-                Year draws on the catalogue dates. Theme draws on the primary and
-                secondary theme fields. Figures draws on the names recorded in the
-                worksheet. These fields allow readers to look for combinations,
-                such as diaries from a particular year associated with a selected
-                figure or theme.
+                The proposed annotation search would return results at the level
+                of the evidence. A person, event, or theme result should identify
+                the diary, opening, and entry date, then open the relevant scan
+                and transcription. Direct links to an individual entry within an
+                opening and dedicated display styles for manuscript revisions
+                are proposed interface changes.
               </p>
 
-              <h3>Opening a Manuscript or a Specific Page</h3>
               <p>
-                An index link can pass a manuscript filename to the viewer. The
-                viewer also accepts a project page number, allowing a link to
-                identify a specific page. The proposed “Matching pages” panel uses
-                this mechanism to list matching pages inside a manuscript card
-                and let the reader open a selected result. Section 5 explains how
-                the viewer aligns that page's transcription with its facsimile.
+                Catalogue discovery, facsimile reading, and passage-level access
+                serve different reading tasks. The distinction follows Baillot
+                and Busch’s account of the multiple ways readers can enter and
+                use a digital scholarly edition.
+                <cite><a href="https://doi.org/10.4000/variants.1220">Anne Baillot and Anna Busch, “Editing for Man and Machine. Digital Scholarly Editions and their Users”</a></cite>.
               </p>
             </section>
 
             <section id="reproducibility">
-              <h2>13. Reproducibility and Source Files</h2>
+              <h2>12. Reproducibility and Source Files</h2>
 
               <p>
                 The project keeps the source materials, working files, and browser
@@ -795,33 +696,21 @@
             </section>
         
             <section id="conclusion">
-              <h2>14. Conclusion</h2>
+              <h2>13. Conclusion</h2>
 
               <p>
-                This pilot digital edition examines how Susan B. Anthony recorded
-                the everyday work of women's suffrage in her 1877 and 1878 diaries.
-                The six selected pages bring that work into view at different scales:
-                the Washington convention shows collective organizing, the time Anthony
-                spent preparing its report shows the work that followed the event,
-                and her departure from Leavenworth for Colorado connects travel to
-                the practical demands of campaigning.
+                The six digitized openings support close reading and provide a
+                basis for testing the annotation method. The convention entries,
+                report writing, travel, and references to letters show how
+                different kinds of evidence can be traced from an annotation
+                back to a dated entry and its manuscript image.
               </p>
 
               <p>
-                The edition brings the facsimile, the TEI transcription, and the
-                annotations together so readers can trace an interpretation back
-                to the passage and check it against the manuscript image. The
-                Manuscript Index provides a broader route into the collection
-                through catalogue metadata, while the viewer supports close
-                reading of individual pages.
-              </p>
-
-              <p>
-                The six-page sample supports interpretations of particular entries.
-                Extending the same editorial and annotation conventions to more
-                pages would make it possible to ask which forms of political work
-                recur, how Anthony's routes and contacts change over time, and how
-                organizing fits alongside family matters and other daily concerns.
+                Claims about how often these activities appear or how they change
+                over time would require a larger sample annotated according to
+                the same criteria. The 1888 diary offers a possible comparison
+                once that broader sample is in place.
               </p>
             </section>
         </main>
