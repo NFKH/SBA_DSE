@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Susan B. Anthony Diaries - Annotation Resources</title>
+                <respStmt>
+                    <resp>Scholarly editing and annotation</resp>
+                    <name>Nazanin Fakharian</name>
+                </respStmt>
+            </titleStmt>
+
+            <publicationStmt>
+                <p>Part of the pilot digital scholarly edition of Susan B. Anthony's
+                    1877 and 1878 diaries.</p>
+            </publicationStmt>
+
+            <sourceDesc>
+                <listBibl>
+                    <head>Susan B. Anthony Papers, Library of Congress, Manuscript Division</head>
+                    <bibl>
+                        <title>Susan B. Anthony's 1877 diary</title>
+                        <ref target="https://www.loc.gov/item/mss11049010/">Library of Congress catalogue record</ref>
+                    </bibl>
+                    <bibl>
+                        <title>Susan B. Anthony's 1878 diary</title>
+                        <ref target="https://www.loc.gov/item/mss11049011/">Library of Congress catalogue record</ref>
+                    </bibl>
+                </listBibl>
+            </sourceDesc>
+        </fileDesc>
+
+        <encodingDesc>
+            <samplingDecl>
+                <p>The pilot focuses on six digitized openings selected from the
+                    1877 and 1878 diaries.</p>
+            </samplingDecl>
+
+            <editorialDecl>
+                <p>The edition follows a documentary approach. The annotation
+                    resources support identification, interpretation, and navigation
+                    while preserving the wording of the diary transcription.
+                </p>
+            </editorialDecl>
+        </encodingDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listEvent>
+                <event xml:id="nwsaconv-1877" type="convention"
+                       from="1877-01-16" to="1877-01-17"
+                       source="#sba-diary-1877 #hws-3-28">
+                    <label>National Woman Suffrage Association convention</label>
+                    <desc>
+                        Held at <placeName>Lincoln Hall</placeName> in
+                        <placeName>Washington, D.C.</placeName>, on 16-17 January 1877.
+                        Elizabeth Cady Stanton presided. Anthony refers to the
+                        convention in her entries for both days.
+                    </desc>
+                </event>
+            </listEvent>
+        </body>
+    </text>
+</TEI>
