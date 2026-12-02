@@ -145,6 +145,20 @@ function renderTEIText(node) {
           break;
         }
 
+        case 'subst':
+          html += `<span class="tei-subst">${renderTEIText(child)}</span>`;
+          break;
+
+        case 'del':
+          html += `<del class="tei-del">${renderTEIText(child)}</del>`;
+          break;
+
+        case 'add': {
+          const placement = child.getAttribute("place") === "above" ? " tei-add--above" : "";
+          html += `<ins class="tei-add${placement}">${renderTEIText(child)}</ins>`;
+          break;
+        }
+
         case 'lb':
           html += '<br/>';
           break;

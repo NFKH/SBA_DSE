@@ -127,60 +127,8 @@ a:hover {
   text-decoration: underline;
 }
 
-/* === INDEX DE CARTAS === */
-.letters-index h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  text-align: center;
-}
 
-.letter-card .card {
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease;
-}
-
-.letter-card .card:hover {
-  transform: translateY(-4px);
-}
-
-.letter-card .card-img-top {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  object-fit: cover;
-  height: 180px;
-}
-
-.letter-card .card-body {
-  padding: 1rem 1.2rem;
-}
-
-.letter-card .card-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.letter-card .card-text {
-  font-size: 0.95rem;
-  color: #333;
-  line-height: 1.4;
-}
-
-.letter-card .btn-primary {
-  background-color: rgba(75, 113, 96, 0.6);
-  border-color: rgba(75, 113, 96, 0.6);
-  font-size: 0.9rem;
-}
-
-.letter-card .btn-primary:hover {
-  background-color: #3e5d4f;
-  border-color: #3e5d4f;
-}
-
-/* === NAV DA CARTA === */
+/* === Navigation === */
 .manuscript-nav {
   background-color: #f9f9f9;
   padding: 0.5rem 1rem;
@@ -224,7 +172,7 @@ a:hover {
   overflow: hidden;
 }
 
-/* === TRANSCRIÇÃO E ANOTAÇÕES === */
+/* === Transcription and Annotation=== */
 .transcription-box, .annotations-box {
   position: relative; 
   height: 100%;
@@ -303,6 +251,24 @@ a:hover {
 .annotation-box.date { background-color: #eeeeee; }
 .annotation-box.physical { background-color: #fef2f2; border-color: #eab0b0; }
 
+.tei-del {
+  text-decoration: line-through;
+}
+
+.tei-add {
+  color: #176444;
+  text-decoration: none;
+}
+
+.tei-add--above {
+  vertical-align: super;
+  font-size: 0.9em;
+}
+
+.tei-subst > .tei-add {
+  margin-inline-start: 0.3em;
+}
+
 /* === ANNOTATED SPANS === */
 .annotated {
   border-radius: 4px;
@@ -355,7 +321,8 @@ a:hover {
 .nav-button.right { right: 10px; }
 .nav-button:not(.right) { left: 10px; }
 
-/* === BOTÃO DA SIDEBAR === */
+/* === SIDEBAR === */
+
 .toggle-sidebar-btn {
   margin-left: 0.5rem;
   padding: 0.25rem 0.75rem;
@@ -363,7 +330,6 @@ a:hover {
   line-height: 1.5;
 }
 
-/* === SIDEBAR === */
 #metadata-sidebar {
   order: 3;
   width: 0;
