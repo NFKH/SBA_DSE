@@ -70,22 +70,61 @@
               <p>
                 This project is a <strong>pilot digital scholarly edition of Susan B.
                 Anthony's 1877 and 1878 diaries, using a documentary approach</strong>.
-                Each diary is edited from its own manuscript, and its transcription
-                is linked to the corresponding Library of Congress facsimile. The
+                Each transcription is linked to the corresponding Library of Congress facsimile. The
                 documentary approach takes the individual manuscript as the basis
                 for editorial decisions and makes the relationship between image,
                 transcription, and editorial intervention explicit. 
+              </p>
+
+              <p>
+                The project began with a search for <strong>“diaries”</strong> on
+                MediaLibraryOnLine (MLOL), filtered by <strong>Type: Manuscripts</strong>
+                and <strong>Tag: Suffragists</strong>. That search led to the 26 items
+                catalogued for this project from <em>Susan B. Anthony Papers: Daybook
+                and Diaries, 1856-1906</em>, a series held by the Library of Congress
+                Manuscript Division.
+                <a href="https://www.medialibrary.it/media/ricercaopen.aspx?keywords=diaries&amp;seltip=960&amp;page=1&amp;seltag=9531">MLOL search</a>
+              </p>
+
+              <p>
+                From this catalogue, I selected six digitized openings (each a pair of facing pages shown in
+                one scan), three from the 1877 diary and three from the 1878 diary, for a documentary editing
+                and annotation pilot. The edition links the transcription to the facsimile so
+                readers can check editorial decisions against the manuscript. Passages
+                are cited by diary year, project opening number, and entry date.
                 <cite><a href="https://doi.org/10.1093/llc/fqr033">Elena Pierazzo, “A Rationale of Digital Documentary Editions”</a></cite>.
               </p>
 
               <p>
-                The annotation covers six digitized openings, three from each
-                diary. An opening is the pair of facing pages shown in one scan.
-                Individual passages are cited by diary year, project opening number,
-                and entry date, for example <cite>1877 diary, opening 27, 17 January
-                1877</cite>. The Manuscript Index describes the broader collection
-                of 26 catalogue items.
+                The larger project uses the <a href="manuscripts-index.html">Manuscript Index</a>
+                to connect the catalogue to questions about Anthony's political work.
+                Themes such as political labor, mobility, and suffrage organizing
+                provide ways into the material. The pilot annotations connect those
+                themes to the people, places, and events named in particular entries.
               </p>
+              
+              <h3>Research Questions:</h3>
+              <p>
+                The six annotated openings provide a small sample for close reading.
+                The project asks three questions.
+              </p>
+
+              <ol>
+                <li>
+                  How does Anthony record the day-to-day work of the suffrage
+                  movement, including preparing reports, arranging lectures, and
+                  coordinating with others?
+                </li>
+                <li>
+                  What do Anthony's accounts of travel and her references to letters
+                  reveal about how people, places, and information were connected?
+                </li>
+                <li>
+                  How do annotations help readers trace these connections across
+                  entries, and where do uncertain readings limit what can be inferred?
+                </li>
+              </ol>
+
               <div class="table-responsive">
                 <table id="pilot-openings" class="table table-striped">
                   <caption>
@@ -145,12 +184,32 @@
             <section id="structure">
                 <h2>2. General Structure</h2>
                 <p>The edition distinguishes the manuscript, the physical page, and the dated entry. The manuscript is the unit of description. The page is the unit of facsimile reference. The dated entry is the unit used to organize and analyze the diary text. Keeping page and entry boundaries distinct matters because the relationship can vary. </p>
-                <figure class="doc-figure">
-                  <img src="images/xml_tei_preview.png"
-                      alt="TEI Structure Example"
-                      class="img-fluid shadow rounded">
-                  <figcaption>Sample XML structure for the page</figcaption>
-                </figure>
+                <p>Sample XML structure for the page:</p>
+                <pre><code class="language-xml">&lt;div type="diary-page" xml:id="SBA_001_p015"&gt;
+                      &lt;pb n="15" facs="#canvas-015" /&gt;
+                      &lt;div type="agenda-info"&gt;
+                          &lt;ab type="printed-entry"&gt;
+                              &lt;note type="editorial"&gt; Pre-printed agenda information - not transcribed.&lt;/note&gt;
+                          &lt;/ab&gt;
+                      &lt;/div&gt;
+                      &lt;div type="day"&gt;
+                          &lt;ab type="printed-entry"&gt;
+                              &lt;date when="1878-01-01"&gt;JANUARY, TUESDAY 1, 1878&lt;/date&gt;
+                          &lt;/ab&gt;
+                          &lt;div type="diary-entry" xml:id="SBA_001_1878-01-01"&gt;
+                              &lt;p&gt;Spring Valley - Minn $30&lt;lb /&gt;Pay J. Sargent&lt;lb /&gt;Left LaCrosse at 8.38 AM. arrive&lt;lb /&gt;at noon - First eveing of the winter&lt;lb /&gt; that the roads have been frozen hard - good [good?]?&lt;lb /&gt;&lt;lb /&gt;Good letter from Sister May &lt;lb /&gt;mailed &lt;unclear/&gt; 29th - she gets on my &lt;lb /&gt;&lt;unclear/&gt; with [Pennie?] &amp;amp; Louise&lt;lb /&gt;splendid - Mother smart - but losing&lt;lb /&gt;her mental &lt;unclear/&gt; faster than physical. &lt;lb /&gt;It is too bad. -&lt;/p&gt;
+                          &lt;/div&gt;
+                      &lt;/div&gt;
+                      &lt;div type="day"&gt;
+                          &lt;ab type="printed-entry"&gt;
+                              &lt;date when="1878-01-02"&gt;WEDNESDAY 2.&lt;/date&gt;
+                          &lt;/ab&gt;
+                          &lt;div type="diary-entry" xml:id="SBA_001_1878-01-02"&gt;
+                              &lt;p&gt;Went back to LaCrosse, &lt;lb /&gt;Wis - in P.M - Rev. and Mrs. &lt;lb /&gt;B. W. Brigham - &lt;unclear/&gt; called &amp;amp; subscribed for B.D.&lt;lb /&gt;a most delightful winter &lt;lb /&gt;day - it is so good to see &lt;lb /&gt;the sun - for two months&lt;lb /&gt; it has very seldom been &lt;lb /&gt;seen - Hear of Wendell Phillips lecturing all around &lt;lb /&gt;but no where that I can see or&lt;lb /&gt; hear him - how I &lt;unclear/&gt; to -&lt;/p&gt;
+                          &lt;/div&gt;
+                      &lt;/div&gt;
+                  &lt;/div&gt;
+                </code></pre>
             </section>
 
             <section id="header">
@@ -164,6 +223,115 @@
                 the XML distinguishes manuscript pages, printed date headings, and handwritten
                 entries.</p>
                 <p>The <code>&lt;samplingDecl&gt;</code> can identify the pages selected for detailed annotation and explain how they were chosen.</p>
+
+                <p> Sample TEI header for the 1878 diary:</p>
+                <pre tabindex="0" aria-label="1878 diary TEI header" style="max-width: 100%; max-height: 28rem; overflow: auto; white-space: pre;"><code class="language-xml">
+                  &lt;teiHeader&gt;
+                      &lt;fileDesc&gt;
+                          &lt;titleStmt&gt;
+                              &lt;title&gt;Susan B. Anthony Papers: Daybook and Diaries, 1856-1906; Diaries; 1878&lt;/title&gt;
+                              &lt;respStmt&gt;
+                                  &lt;resp&gt;Transcription review and revision, TEI encoding, and editorial annotation&lt;/resp&gt;
+                                  &lt;name xml:id="n-fkh"&gt;Nazanin Fakharian&lt;/name&gt;
+                              &lt;/respStmt&gt;
+                          &lt;/titleStmt&gt;
+
+                          &lt;publicationStmt&gt;
+                              &lt;publisher&gt;Unpublished scholarly edition&lt;/publisher&gt;
+                              &lt;availability&gt;
+                                  &lt;licence&gt;CC Public Domain Mark 4.0&lt;/licence&gt;
+                              &lt;/availability&gt;
+                          &lt;/publicationStmt&gt;
+
+                          &lt;sourceDesc&gt;
+                              &lt;msDesc&gt;
+                                  &lt;msIdentifier&gt;
+                                      &lt;repository&gt;Library of Congress : Manuscript Division&lt;/repository&gt;
+                                      &lt;idno&gt;SBA_001&lt;/idno&gt;
+                                      &lt;idno type="shelfmark"&gt;series: Daybook and Diaries, 1856-1906
+                                          mss11049, box 2; reel 2&lt;/idno&gt;
+                                      &lt;idno type="digital"&gt;http://hdl.loc.gov/loc.mss/ms997009.mss11049.011&lt;/idno&gt;
+                                      &lt;!-- Scholarly identifier --&gt;
+                                      &lt;idno type="IIIF"&gt;https://www.loc.gov/item/mss11049011/manifest.json&lt;/idno&gt;
+                                      &lt;!-- Viewer-friendly pointer --&gt;
+                                      &lt;ptr type="IIIF-manifest" target="https://www.loc.gov/item/mss11049011/manifest.json"/&gt;
+                                  &lt;/msIdentifier&gt;
+                                  &lt;physDesc&gt;
+                                      &lt;p&gt;single bound manuscript diary volume; handwritten; ink on paper; 131 images.&lt;/p&gt;
+                                      &lt;p&gt;Complete.&lt;/p&gt;
+                                  &lt;/physDesc&gt;
+                              &lt;/msDesc&gt;
+                              &lt;bibl type="sourceTranscription"&gt;
+                                  &lt;title&gt;Volunteer transcription of Susan B. Anthony's 1878 diary&lt;/title&gt;.
+                                  Transcribed and reviewed by volunteers in the Library of Congress
+                                  &lt;ref target="https://crowd.loc.gov/campaigns/susan-b-anthony-papers/"&gt;By the People campaign for the Susan B. Anthony Papers&lt;/ref&gt;.
+                                  The &lt;ref target="https://www.loc.gov/item/mss11049011/"&gt;transcript published with the Library of Congress item&lt;/ref&gt;
+                                  served as the starting text for this edition.
+                              &lt;/bibl&gt;
+                          &lt;/sourceDesc&gt;
+                      &lt;/fileDesc&gt;
+
+                      &lt;profileDesc&gt;
+                          &lt;creation&gt;
+                              &lt;date from="1878-01-01" to="1878-12-31"&gt;1878&lt;/date&gt;
+                          &lt;/creation&gt;
+
+                          &lt;textClass&gt;
+                              &lt;keywords&gt;
+                                  &lt;term type="macro"&gt;Suffrage organizing&lt;/term&gt;
+                                  &lt;term type="macro"&gt;Political labor&lt;/term&gt;
+                                  &lt;term type="macro"&gt;Mobility and logistics&lt;/term&gt;
+                                  &lt;term type="micro"&gt;Lecture scheduling&lt;/term&gt;
+                                  &lt;term type="micro"&gt;Correspondence&lt;/term&gt;
+                                  &lt;term type="micro"&gt;Winter travel&lt;/term&gt;
+                              &lt;/keywords&gt;
+                          &lt;/textClass&gt;
+
+                          &lt;abstract&gt;
+                              &lt;p&gt;
+                                  Susan B. Anthony's 1878 diary records travel, lectures,
+                                  correspondence, and personal encounters alongside her work for
+                                  women's suffrage. The selected pages document lecture arrangements
+                                  in Wisconsin, letters received in Waynesville, Ohio, and a
+                                  Christmas Day journey to Cincinnatus, New York.
+                              &lt;/p&gt;
+                          &lt;/abstract&gt;
+                      &lt;/profileDesc&gt;
+
+                      &lt;encodingDesc&gt;
+                          &lt;samplingDecl&gt;
+                              &lt;p&gt;
+                                  Detailed annotation in this file focuses on project pages 26,
+                                  95, and 105. These are the three digitized openings from the 1878 diary
+                                  selected for the six-page pilot. They illustrate lecture
+                                  logistics, suffrage activity and personal contacts, and the
+                                  practical conditions of winter travel.
+                              &lt;/p&gt;
+                          &lt;/samplingDecl&gt;
+
+                          &lt;editorialDecl&gt;
+                              &lt;p&gt;The edition uses the crowdsourced transcription as a starting point
+                                  and checks readings against the Library of Congress facsimiles.
+                                  The transcription preserves the source wording, spelling, and
+                                  abbreviations. Recorded line breaks support comparison with the
+                                  manuscript. Printed date headings are distinguished from handwritten
+                                  entries, and the when attribute provides a machine-readable date.&lt;/p&gt;
+                              &lt;p&gt;Within the annotated sample, visible manuscript cancellations and
+                                  additions are recorded as such. Tentative readings, illegible
+                                  passages, and text supplied by the editor are distinguished in
+                                  the markup. Editorial notes explain particular readings and
+                                  decisions. Person, place, event, and theme annotations are
+                                  selective and follow the research questions.&lt;/p&gt;
+                          &lt;/editorialDecl&gt;
+                      &lt;/encodingDesc&gt;
+
+                      &lt;revisionDesc&gt;
+                          &lt;change when="2026-01-13"&gt;
+                              Initial TEI encoding created in Oxygen XML Editor.
+                          &lt;/change&gt;
+                      &lt;/revisionDesc&gt;
+                  &lt;/teiHeader&gt;
+                </code></pre>
             </section>
 
             <section id="encoding">
@@ -192,21 +360,28 @@
               <ul>
                 <li>
                   <code>&lt;unclear&gt;</code> encloses a tentative reading based on
-                  marks the transcriber can make out.
+                  marks the transcriber can make out. An attribute such as
+                  <code>cert="low"</code> records the editor's confidence in that reading.
                 </li>
                 <li>
                   <code>&lt;gap reason="illegible"/&gt;</code> marks visible writing
                   for which the transcriber can offer no reading.
                 </li>
                 <li>
-                  <code>&lt;supplied&gt;</code> identifies wording the editor
-                  reconstructs where the source text is missing or unreadable.
-                  An editorial note can explain the basis for the reconstruction.
+                  <code>&lt;choice&gt;</code> groups the crowdsourced reading in
+                  <code>&lt;sic&gt;</code> and the editor's preferred reading in
+                  <code>&lt;corr&gt;</code>.The preferred reading appears inline, and a tooltip gives the crowdsourced reading. An editorial note can explain why the editor prefers the revised reading and whether it remains tentative.
                 </li>
               </ul>
 
               <p>
-                These conventions draw on Marjorie Burghart’s DEMM chapters on
+                The TEI records these editorial distinctions. Section 7 explains
+                how they appear in the transcription and annotation panels.
+                <a href="#editorial-display">Read about the viewer's editorial display</a>.
+              </p>
+
+              <p>
+                These conventions draw on Marjorie Burghart's DEMM chapters on
                 structure and transcription and on the TEI P5 guidance for
                 representing primary sources.
                 <cite><a href="https://digitalmanuscripts.history.qmul.ac.uk/digital-editing-of-medieval-texts-a-textbook/">Burghart, “Structure and Layout” and “Transcription or Diplomatic Edition”</a></cite>.
@@ -289,6 +464,64 @@
                 to show the corresponding page. If Mirador fails to initialize or
                 synchronize, the page selector can still be used to browse the transcription.
               </p>
+              
+              <h3>Annotation Color and Display Guide</h3>
+
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <caption>How annotations appear in the transcription viewer</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Annotation</th>
+                      <th scope="col">Appearance in the transcription</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Person</th>
+                      <td><span style="background-color: #f5d9e2">Pale pink highlight</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Place</th>
+                      <td><span style="background-color: #dcebd5">Pale green highlight</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Date</th>
+                      <td><span style="background-color: #dce9f7">Pale blue highlight</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Theme</th>
+                      <td><span style="background-color: #e9ddf5">Pale lavender highlight</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Event</th>
+                      <td><span style="background-color: #fff0b8">Pale yellow highlight</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Editorial note</th>
+                      <td><span style="text-decoration: underline dotted #806345">Dotted brown underline</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                Select an annotation to open its details. An event and an editorial note
+                can mark the same passage, so the yellow highlight and dotted underline
+                can appear together. An event shown on its own has a pale yellow
+                annotation card. Editorial notes and cards that display several related
+                annotations use a neutral background.
+              </p>
+
+              <p>
+                Editorial changes have their own conventions within the transcription.
+                Cancelled words are struck through, manuscript additions appear in green,
+                and additions marked as above the line are raised. A reviewed reading can
+                appear as <samp>last (crowdsourced) → lost</samp>. For uncertain readings
+                such as <code>[Mr?]</code>, the viewer displays the brackets and question
+                mark recorded in the XML.
+                <a href="#editorial-display">How editorial markup appears in the viewer</a>.
+              </p>
             </section>
 
             <section id="annotations">
@@ -310,7 +543,7 @@
                 <li>
                   <strong>Thematic annotation</strong> applies a reusable analytical
                   category to a passage. For example, “political labor” can be
-                  applied to Anthony’s account of preparing the convention report
+                  applied to Anthony's account of preparing the convention report
                   and to other passages that record work for the movement.
                   <a href="#pilot-openings">1877 diary, opening 30, 22 January 1877</a>.
                 </li>
@@ -325,7 +558,7 @@
                 Inline tags identify the words or passages being annotated.
                 Separate XML records let an identification, thematic definition,
                 or note be maintained independently of the transcription and
-                reused where appropriate. This follows Shillingsburg’s principle
+                reused where appropriate. This follows Shillingsburg's principle
                 of maintaining scholarly enhancements separately from the base text.
                 <cite><a href="https://ecommons.luc.edu/ctsdh_pubs/4/">Peter Shillingsburg, “Development Principles for Virtual Archives and Editions,” principles 3-4</a></cite>.
               </p>
@@ -359,26 +592,100 @@
                 manually against the scans.
               </p>
 
-              <h3>Correcting a Transcription and Recording a Manuscript Revision</h3>
+              <h3>Reviewing the Transcription and Recording Manuscript Revisions</h3>
               <p>
-                When the scan confirms that the crowdsourced text misread the
-                manuscript, the revised transcription gives the verified reading
-                and the editorial history records the intervention. A cancellation
-                or insertion visible in the manuscript is part of the documentary
-                evidence. It is encoded with <code>&lt;del&gt;</code> or
-                <code>&lt;add&gt;</code>. When the insertion replaces the cancelled
-                wording, <code>&lt;subst&gt;</code> groups the two.
+                In transcription review, <code>&lt;choice&gt;</code> can retain an earlier
+                reading in <code>&lt;sic&gt;</code> alongside the editor's preferred reading
+                in <code>&lt;corr&gt;</code>. In this edition,
+                <code>source="#crowd-transcription"</code> identifies the earlier reading
+                as crowdsourced, and <code>@resp</code> identifies who is responsible for
+                the revised reading. When two readings remain possible,
+                <code>&lt;choice&gt;</code> can group two <code>&lt;unclear&gt;</code>
+                elements.
+              </p>
+
+              <p>
+                A cancellation or insertion visible on the facsimile is part of the
+                manuscript's history. The edition uses <code>&lt;del&gt;</code> for cancelled
+                wording and <code>&lt;add&gt;</code> for an insertion. When the insertion
+                replaces the cancelled wording, <code>&lt;subst&gt;</code> groups them as
+                one revision. In the 17 January 1877 entry, “Eighth” is crossed out and
+                “Ninth” is written above it.
+                <a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=27">1877 diary, opening 27, 17 January 1877</a>.
                 <cite><a href="https://digitalmanuscripts.history.qmul.ac.uk/wp-content/uploads/2017/09/02-Transcription-MB.pdf">Marjorie Burghart, “Transcription or Diplomatic Edition”</a></cite>.
+                <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html">TEI P5, “choice”</a></cite>.
                 <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html">TEI P5, “subst”</a></cite>.
               </p>
 
+              <h3 id="editorial-display">How Editorial Markup Appears in the Viewer</h3>
+
               <p>
-                In the entry for 17 January 1877, “Eighth” is crossed out and “Ninth”
-                is written above it. The encoding below preserves both readings and
-                their relationship. <a href="https://tile.loc.gov/image-services/iiif/service:mss:mss11049:mss11049-002:00435/full/full/0/default.jpg">Library of Congress scan, 1877 diary, opening 27, 17 January 1877</a>.
+                The <code>renderTEIText()</code> function in <code>viewer.js</code> converts
+                the TEI into HTML for the transcription panel. The stylesheet controls
+                the typography and placement. If a passage has a linked editorial note,
+                selecting the passage opens that explanation in the annotation panel.
+                The inline display works independently of the note.
               </p>
 
-              <pre><code>&lt;subst&gt;&lt;del rend="strikethrough"&gt;Eighth&lt;/del&gt;&lt;add place="above"&gt;Ninth&lt;/add&gt;&lt;/subst&gt;</code></pre>
+              <div class="table-responsive">
+                <table class="table table-striped">
+                  <caption>Editorial markup and its current display</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">TEI markup</th>
+                      <th scope="col">What the reader sees</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">
+                        <code>&lt;choice&gt;</code> with <code>&lt;sic&gt;</code>
+                        and <code>&lt;corr&gt;</code>
+                      </th>
+                      <td>
+                        When <code>&lt;sic&gt;</code> carries
+                        <code>source="#crowd-transcription"</code>, the viewer shows the
+                        editor's preferred reading inline. Its tooltip displays the earlier
+                        form with the label “Crowdsourced reading.” For other choices,
+                        the viewer displays the correction if present, or the expansion
+                        if there is no correction.
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><code>&lt;unclear&gt;</code></th>
+                      <td>
+                        The viewer displays the encoded reading, retaining any brackets
+                        and question marks already present. An empty element displays
+                        <samp>[?]</samp>. The tooltip labels the uncertainty and uses
+                        <code>@source</code> and <code>@resp</code> to distinguish a
+                        crowdsourced reading, a crowdsourced reading retained by the
+                        editor, and a tentative reading by the editor. Without those
+                        identifiers, the tooltip reads “Uncertain reading.”
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <code>&lt;subst&gt;</code>, <code>&lt;del&gt;</code>,
+                        and <code>&lt;add&gt;</code>
+                      </th>
+                      <td>
+                        Cancelled wording appears struck through and added wording
+                        appears in green. An addition with <code>place="above"</code>
+                        is raised. An addition with <code>place="superimposed"</code>
+                        currently uses the ordinary inline addition style.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                In the registered-letter passage, the viewer shows <samp>lost</samp>
+                inline. Its tooltip reads <samp>Crowdsourced reading: last</samp>.
+                The linked editorial note explains that <em>lost</em> remains tentative
+                and that the phrase “its loss” later in the sentence supports the reading.
+                <a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=144">1877 diary, opening 144, 9 September 1877</a>.
+              </p>
             </section>
 
             <section id="entities">
@@ -613,18 +920,18 @@
               </p>
 
               <p>
-                The proposed annotation search would return results at the level
-                of the evidence. A person, event, or theme result should identify
-                the diary, opening, and entry date, then open the relevant scan
-                and transcription. Direct links to an individual entry within an
-                opening and dedicated display styles for manuscript revisions
-                are proposed interface changes.
+                The proposed annotation search would return results at the level of the
+                evidence. A person, event, or theme result should identify the diary,
+                opening, and entry date, then open the relevant scan and transcription.
+                Direct links to an individual entry within an opening remain a proposed
+                interface change. The viewer's current inline display of manuscript
+                revisions is described in <a href="#editorial-display">Section 7</a>.
               </p>
 
               <p>
                 Catalogue discovery, facsimile reading, and passage-level access
                 serve different reading tasks. The distinction follows Baillot
-                and Busch’s account of the multiple ways readers can enter and
+                and Busch's account of the multiple ways readers can enter and
                 use a digital scholarly edition.
                 <cite><a href="https://doi.org/10.4000/variants.1220">Anne Baillot and Anna Busch, “Editing for Man and Machine. Digital Scholarly Editions and their Users”</a></cite>.
               </p>
