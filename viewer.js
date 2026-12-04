@@ -263,9 +263,11 @@ function renderTEIText(node) {
           const corrected = readings.find(reading => reading.localName === 'corr');
 
           if (previous && corrected) {
-            html += `<span class="tei-transcription-choice">`
-              + `<small>${renderTEIText(previous)} (crowdsourced)</small> → `
-              + `${renderTEIText(corrected)}</span>`;
+            html += `<span class="tei-transcription-choice" tabindex="0">`
+              + renderTEIText(corrected)
+              + `<span class="tei-transcription-tooltip">`
+              + `Crowdsourced reading: ${renderTEIText(previous)}`
+              + `</span></span>`;
             break;
           }
 
@@ -287,6 +289,27 @@ function renderTEIText(node) {
             html += content;
           }
 
+          break;
+        }
+
+        case 'unclear': {
+          const reading = renderTEIText(child).trim() || '[?]';
+          const fromCrowd = child.getAttribute('source') === '#crowd-transcription';
+          const reviewedByEditor = child.getAttribute('resp') === '#n-fkh';
+
+          let label = 'Uncertain reading';
+          if (fromCrowd && reviewedByEditor) {
+            label = 'Uncertain crowdsourced reading, retained by the editor';
+          } else if (fromCrowd) {
+            label = 'Uncertain crowdsourced reading';
+          } else if (reviewedByEditor) {
+            label = 'Tentative reading by the editor';
+          }
+
+          html += `<span class="tei-transcription-choice" tabindex="0">`
+            + reading
+            + `<span class="tei-transcription-tooltip">${label}</span>`
+            + `</span>`;
           break;
         }
 

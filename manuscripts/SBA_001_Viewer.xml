@@ -6,14 +6,14 @@
                 <title>Susan B. Anthony Papers: Daybook and Diaries, 1856-1906; Diaries; 1878</title>
                 <respStmt>
                     <resp>Transcription review and revision, TEI encoding, and editorial annotation</resp>
-                    <name>Nazanin Fakharian</name>
+                    <name xml:id="n-fkh">Nazanin Fakharian</name>
                 </respStmt>
             </titleStmt>
             
             <publicationStmt>
                 <publisher>Unpublished scholarly edition</publisher>
                 <availability>
-                    <licence>CC Public Domain Mark 1.0</licence>
+                    <licence>CC Public Domain Mark 4.0</licence>
                 </availability>
             </publicationStmt>
             
@@ -76,7 +76,7 @@
             <samplingDecl>
                 <p>
                     Detailed annotation in this file focuses on project pages 26,
-                    95, and 105. These are the three pages from the 1878 diary
+                    95, and 105. These are the three digitized openings from the 1878 diary
                     selected for the six-page pilot. They illustrate lecture
                     logistics, suffrage activity and personal contacts, and the
                     practical conditions of winter travel.
@@ -84,38 +84,18 @@
             </samplingDecl>
 
             <editorialDecl>
-                <p>
-                    The By the People volunteer transcription served as the starting
-                    text. It was aligned with the diary's page and date structure,
-                    then reviewed manually to resolve mismatches and correct
-                    transcription errors where the facsimile supported a correction.
-                    Abbreviations and forms such as the ampersand are retained in the
-                    transcription.
-                </p>
-
-                <p>
-                    Each page is linked to its facsimile through a page break
-                    (&lt;pb&gt;). Printed date headings are encoded separately from
-                    Anthony's handwritten entries. The date is also recorded in
-                    ISO format in the @when attribute, while &lt;lb/&gt; records
-                    line breaks in the transcription. Some preprinted agenda material
-                    is identified in an editorial note and omitted from the transcription.
-                </p>
-
-                <p>
-                    The current transcription uses bracketed tentative readings
-                    where a reading is offered and empty &lt;unclear/&gt; markers
-                    where no reading is given. These markers record uncertainty
-                    in the transcription.
-                </p>
-
-                <p>
-                    Annotation is selective. Personal and place names are identified
-                    with &lt;persName&gt; and &lt;placeName&gt;. Passages relevant to
-                    the research questions are marked with &lt;seg type="theme"&gt;
-                    and linked to a theme through @ana. Editorial notes explain
-                    decisions about the transcription or the treatment of the page.
-                </p>
+                <p>The edition uses the crowdsourced transcription as a starting point
+                    and checks readings against the Library of Congress facsimiles.
+                    The transcription preserves the source wording, spelling, and
+                    abbreviations. Recorded line breaks support comparison with the
+                    manuscript. Printed date headings are distinguished from handwritten
+                    entries, and the when attribute provides a machine-readable date.</p>
+                <p>Within the annotated sample, visible manuscript cancellations and
+                    additions are recorded as such. Tentative readings, illegible
+                    passages, and text supplied by the editor are distinguished in
+                    the markup. Editorial notes explain particular readings and
+                    decisions. Person, place, event, and theme annotations are
+                    selective and follow the research questions.</p>
             </editorialDecl>
         </encodingDesc>
         
@@ -800,7 +780,7 @@
                             <date when="1878-02-12">FEBRUARY, TUESDAY 12, 1878</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-02-12">
-                            <p>[Delevan - Wisc<lb />F.W. Sturtevant]<lb />Madison - Wis - <lb />Mrs Andrew Proudfit -<lb />Elizabeth Ford - that was -<lb />lecture abandoned because of Jon Smith<lb />reception evening- Pres't &amp; Mrs. Bascom -<lb />&amp; Mrs. Hoyt to tea with Mrs. Proudfit -<lb />- delightful house - a superior woman<lb />daughter Julia Hopkins lovely - &amp; sister<lb />Maria quiet as ever -</p></div>
+                            <p><seg ana="#sba-001-p026-cancelled-delevan"><del rend="strikethrough"><placeName ref="#delavan-wi">Delevan - Wisc</placeName><lb /><persName ref="#fw-sturtevant">F.W. Sturtevant</persName></del></seg><lb />Madison - Wis - <lb />Mrs Andrew Proudfit -<lb />Elizabeth Ford - that was -<lb />lecture abandoned because of Jon Smith<lb />reception evening- Pres't &amp; Mrs. Bascom -<lb />&amp; Mrs. Hoyt to tea with Mrs. Proudfit -<lb />- delightful house - a superior woman<lb />daughter Julia Hopkins lovely - &amp; sister<lb />Maria quiet as ever -</p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
@@ -814,14 +794,14 @@
                             <date when="1878-02-14">FEBRUARY, THURSDAY 14, 1878</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-02-14">
-                            <p>.<lb /><placeName ref="#darlington">Darlington Wis</placeName> -<lb />Editor - W. J. Wrigglesworth<lb />introduced by Hon Henry G. Magoon<lb />didn't arrive until near<lb />7 o'clock - dreadfully tired -<lb />met Lady on train who had <lb />been down to Warren to hear <persName ref="#stanton">Mrs.<lb />Stanton</persName> last night - <seg ana="#note-missed-meeting">too bad to <lb />be so near each other &amp; not meet -</seg></p></div>
+                            <p><placeName ref="#darlington">Darlington Wis</placeName> -<lb /><seg ana="#sba-001-p026-darlington-contacts">Editor - <persName ref="#wj-wrigglesworth">W. J. Wrigglesworth</persName><lb /><seg type="theme" ana="#organizing">introduced by Hon <persName ref="#henry-sterling-magoon" cert="low">Henry G. Magoon</persName></seg></seg><lb /><seg type="theme" ana="#mobility">didn't arrive until near<lb />7 o'clock - dreadfully tired</seg> -<lb /><seg ana="#sba-001-p026-missed-meeting">met Lady on train who had <lb />been down to <placeName>Warren</placeName> to hear <persName ref="#stanton">Mrs.<lb />Stanton</persName> <date when="1878-02-13">last night</date> - too bad to <lb />be so near each other &amp; not meet -</seg></p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-02-15">FRIDAY 15.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-02-15">
-                            <p>Mineral Point - Wis -<lb />Dr. G. W. Field -<lb />Am 58 Today - letter from sister Mary &amp;<lb />brother D.R. about what to do with Dannie - It's dreadful<lb />to have a boy who has no self respect - Mrs. Gage writes <lb />about starting paper in New York<lb />First a packed audience<lb />people drove in through mud<lb />14 miles - quite a number &amp;<lb />staid all night at Hotel -</p></div>
+                            <p><placeName ref="#mineral-point-wi">Mineral Point - Wis</placeName> -<lb /><persName ref="#gw-field-mineral-point">Dr. G. W. Field</persName> -<lb />Am 58 Today - letter from sister Mary &amp;<lb />brother D.R. about what to do with Dannie - It's dreadful<lb />to have a boy who has no self respect - <seg ana="#sba-001-p026-gage-newspaper"><seg type="theme" ana="#political-labor"><persName ref="#matilda-joslyn-gage" cert="medium">Mrs. Gage</persName> writes <lb />about starting paper in New York</seg></seg><lb /><seg ana="#sba-001-p026-mineral-point-audience"><seg type="theme" ana="#lecture-audiences">First a packed audience<lb />people drove in through mud<lb />14 miles - quite a number &amp;<lb />staid all night at Hotel</seg></seg> -</p></div>
                     </div>
                 </div>
 
@@ -3090,28 +3070,28 @@
                             <date when="1878-11-15">NOVEMBER, FRIDAY 15, 1878</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-11-15">
-                            <p>Waynesville --O--<lb />Sweet &amp; Cadwallader<lb />Stopped [ebixile?] friend's<lb />Janneys daughter<lb />Nannie Janney<lb />Lovely day<lb />Letter from Mrs. Spencer<lb /><seg ana="#note-letter">Splendid letter</seg> from <persName ref="#stanton">Mrs.<lb />Stanton</persName> - that did my soul<lb />good - her Hattie is a joy to her -</p></div>
+                            <p><placeName ref="#waynesville-oh">Waynesville --O--</placeName><lb />Sweet &amp; Cadwallader<lb />Stopped <unclear source="#crowd-transcription">[ebixile?]</unclear> friend's<lb />Janneys daughter<lb /><persName ref="#nannie-janney">Nannie Janney</persName><lb />Lovely day<lb />Letter from <persName ref="#sara-andrews-spencer" cert="medium">Mrs. Spencer</persName><lb /><seg ana="#sba-001-p095-stanton-letter">Splendid letter from <persName ref="#stanton">Mrs.<lb />Stanton</persName> - that did my soul<lb />good - her <persName ref="#harriot-stanton-blatch">Hattie</persName> is a joy to her -</seg></p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-11-16">SATURDAY 16.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-11-16">
-                            <p>Lebanon - O -<lb />O.P. Kinsey<lb />Found letter from Wendell - he is at<lb />Vincennes Ind--trying Accident Insurance <lb />with Arthur - also a word on wrapper<lb />saying direct your next to Fort Scott-<lb />So I fear he has left -P.O.<lb />Mr Janney drove me<lb />over to L.-- rainy day</p></div>
+                            <p><placeName ref="#lebanon">Lebanon - O</placeName> -<lb /><persName ref="#op-kinsey-lebanon">O.P. Kinsey</persName><lb /><seg ana="#sba-001-p095-letter-wrapper">Found letter from <persName ref="#wendell-correspondent">Wendell</persName> - he is at<lb /><placeName ref="#vincennes-in">Vincennes Ind</placeName>--trying Accident Insurance <lb />with Arthur - also a word on wrapper<lb />saying direct your next to <placeName ref="#fort-scott-ks">Fort Scott</placeName>-<lb />So I fear he has left -P.O.</seg><lb /><seg type="theme" ana="#mobility"><persName ref="#mr-janney-lebanon">Mr Janney</persName> drove me<lb />over to <placeName ref="#lebanon">L.</placeName></seg>-- rainy day</p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-11-17">NOVEMBER, SUNDAY 17, 1878</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-11-17">
-                            <p>.<lb />At <placeName ref="#lebanon">Lebanon</placeName><lb />Mrs Hartough wanted to<lb />vote for 10 years--<lb />Had fine audience<lb />for Temperance this<lb />evening--&amp; <seg type="theme" ana="#organizing">a solid vote<lb />standing for woman<lb />suffrage--</seg></p></div>
+                            <p>At <placeName ref="#lebanon">Lebanon</placeName><lb /><persName ref="#mrs-hartough-lebanon">Mrs Hartough</persName> wanted to<lb />vote for 10 years--<lb /><seg ana="#sba-001-p095-temperance-suffrage-vote">Had fine audience<lb />for Temperance this<lb />evening--&amp; <seg type="theme" ana="#organizing">a solid vote<lb />standing for woman<lb />suffrage</seg>--</seg></p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-11-18">MONDAY 18.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-11-18">
-                            <p>Germantown, O.<lb />F.D. Harkrider<lb />Drove across the county<lb />16 miles--lovely drive--<lb />stopped at Richard Schaeffers<lb />daughter,--fine musician &amp; composer<lb />sent piece to each of my three nieces</p></div>
+                            <p><placeName ref="#germantown-oh">Germantown, O.</placeName><lb />F.D. Harkrider<lb /><seg type="theme" ana="#mobility">Drove across the county<lb />16 miles</seg>--lovely drive--<lb />stopped at Richard Schaeffers<lb />daughter,--fine musician &amp; composer<lb />sent piece to each of my three nieces</p></div>
                     </div>
                 </div>
 
@@ -3410,28 +3390,28 @@
                             <date when="1878-12-25">DECEMBER, WEDNESDAY 25, 1878</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-12-25">
-                            <p>.<lb /><placeName ref="#cincinnatus">Cincinnatus--N.Y.</placeName><lb />M.L. Halbert<lb />went Rochester Depot at 7.15--<lb />Waited till 8--then took sleigh to<lb />Hallowells--spent 2 hours with <persName ref="#stanton">Mrs<lb />Stanton</persName>--then to Depot--dined at Lyrann<lb />Cortland at 2.--<seg type="theme" ana="#mobility">Sleigh to Cincinnatus<lb />in 2 hours &amp; 20 minutes</seg>--cold<lb />in head very severe--decided<lb />not to try &amp; go back to Syracuse &amp;<lb />Fayetteville to see &amp; hear Mrs. Stanton</p></div>
+                            <p><placeName ref="#cincinnatus">Cincinnatus--N.Y.</placeName><lb /><persName ref="#ml-halbert-cincinnatus">M.L. Halbert</persName><lb />went <placeName ref="#rochester">Rochester</placeName> Depot at 7.15--<lb />Waited till 8--then took sleigh to<lb />Hallowells--spent 2 hours with <persName ref="#stanton">Mrs<lb />Stanton</persName>--then to Depot--dined at Lyrann<lb /><placeName ref="#cortland-ny">Cortland</placeName> at 2.--<seg type="theme" ana="#mobility">Sleigh to <placeName ref="#cincinnatus">Cincinnatus</placeName><lb />in 2 hours &amp; 20 minutes</seg>--<seg ana="#sba-001-p105-stanton-return-trip">cold<lb />in head very severe--decided<lb />not to try &amp; go back to <placeName ref="#syracuse-ny">Syracuse</placeName> &amp;<lb /><placeName ref="#fayetteville-ny">Fayetteville</placeName> to see &amp; hear <persName ref="#stanton">Mrs. Stanton</persName></seg></p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-12-26">THURSDAY 26.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-12-26">
-                            <p>*Cincinnatus--N.Y.<lb />M.L. Halbert*]<lb />Left C. at 9 A.M. &amp; arrived<lb />Binghamton--at 2.30--found<lb />Cousin Harriet Richardson<lb />Wilkinson at home &amp; received a<lb />cordial welcome from her &amp; her<lb />husband--</p></div>
+                            <p><seg ana="#sba-001-p105-cancelled-cincinnatus"><del rend="strikethrough"><placeName ref="#cincinnatus">Cincinnatus--N.Y.</placeName><lb /><persName ref="#ml-halbert-cincinnatus">M.L. Halbert</persName></del></seg><lb /><seg type="theme" ana="#mobility">Left <placeName ref="#cincinnatus">C.</placeName> at 9 A.M. &amp; arrived<lb /><placeName ref="#binghamton-ny">Binghamton</placeName>--at 2.30</seg>--found<lb />Cousin <persName ref="#harriet-richardson-wilkinson">Harriet Richardson<lb />Wilkinson</persName> at home &amp; received a<lb />cordial welcome from her &amp; her<lb />husband--</p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-12-27">DECEMBER, FRIDAY 27, 1878</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-12-27">
-                            <p>.<lb />Left Cousin Harriet<lb />Richardsons--W. H. Wilkinson's<lb />at 2.30--found train 2 hours late<lb />arrived Goshen at<lb />10 P.M. slept hotel--<lb />Cold better today--<lb />mainly in my head<lb />Called on Cousin Fanny<lb />Benson--keeping a music store</p></div>
+                            <p>Left Cousin <persName ref="#harriet-richardson-wilkinson">Harriet<lb />Richardsons</persName>--W. H. Wilkinson's<lb />at 2.30--<seg type="theme" ana="#mobility">found train 2 hours late<lb />arrived <placeName ref="#goshen-ny">Goshen</placeName> at<lb />10 P.M.</seg> slept hotel--<lb />Cold better today--<lb />mainly in my head<lb />Called on Cousin Fanny<lb />Benson--keeping a music store</p></div>
                     </div>
                     <div type="day">
                         <ab type="printed-entry">
                             <date when="1878-12-28">SATURDAY 28.</date>
                         </ab>
                         <div type="diary-entry" xml:id="SBA_001_1878-12-28">
-                            <p>Warwick--N.Y.<lb />Stewart &amp; Demorest<lb />Mrs. Catherine A. Welling<lb />formerly of Elmira--stopping here<lb />Hall over a livery stable<lb />&amp; such a smell--an<lb />insult to ask anybody to go<lb />into it &amp; inhale for an hour</p></div>
+                            <p><placeName ref="#warwick-ny">Warwick--N.Y.</placeName><lb />Stewart &amp; Demorest<lb /><persName ref="#catherine-a-welling">Mrs. Catherine A. Welling</persName><lb />formerly of <placeName ref="#elmira-ny">Elmira</placeName>--stopping here<lb /><seg ana="#sba-001-p105-warwick-hall">Hall over a livery stable<lb />&amp; such a smell--an<lb />insult to ask anybody to go<lb />into it &amp; inhale for an hour</seg></p></div>
                     </div>
                 </div>
 

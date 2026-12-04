@@ -95,6 +95,61 @@
         <idno type="GeoNames">https://www.geonames.org/5112720/cincinnatus.html</idno>
         <note>Anthony records traveling there by sleigh on 25 December 1878.</note>
       </place>
+     
+      <place xml:id="madison-wi">
+        <placeName>Madison, Wisconsin</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5261457/madison.html</idno>
+      </place>
+
+      <place xml:id="delavan-wi">
+        <placeName>Delavan, Wisconsin</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5250399/delavan.html</idno>
+      </place>
+
+      <place xml:id="mineral-point-wi">
+        <placeName>Mineral Point, Wisconsin</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5263113/mineral-point.html</idno>
+      </place>
+
+      <place xml:id="rochester">
+        <placeName>Rochester, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5134086/rochester.html</idno>
+      </place>
+      
+      <place xml:id="cortland-ny">
+        <placeName>Cortland, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5113790/cortland.html</idno>
+      </place>
+
+      <place xml:id="syracuse-ny">
+        <placeName>Syracuse, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5140405/syracuse.html</idno>
+      </place>
+
+      <place xml:id="fayetteville-ny">
+        <placeName>Fayetteville, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5116968/fayetteville.html</idno>
+      </place>
+
+      <place xml:id="binghamton-ny">
+        <placeName>Binghamton, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5109177/binghamton.html</idno>
+      </place>
+
+      <place xml:id="goshen-ny">
+        <placeName>Goshen, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5118920/goshen.html</idno>
+      </place>
+
+      <place xml:id="warwick-ny">
+        <placeName>Warwick, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5143285/warwick.html</idno>
+      </place>
+
+      <place xml:id="elmira-ny">
+        <placeName>Elmira, New York</placeName>
+        <idno type="GeoNames">https://www.geonames.org/5116497/elmira.html</idno>
+      </place>
 
     </listPlace>
   </standOff>

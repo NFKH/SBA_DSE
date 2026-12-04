@@ -647,7 +647,33 @@ body.viewer-page {
 }
 
 .tei-transcription-choice {
+  position: relative;
   font-family: "IBM Plex Mono", "Courier New", monospace;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+
+.tei-transcription-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #d6c6b5;
+  border-radius: 0.3rem;
+  background: #fffaf3;
+  color: #38281f;
+  font: 0.8rem/1.35 system-ui, sans-serif;
+  white-space: normal;
+}
+
+.tei-transcription-choice:hover > .tei-transcription-tooltip,
+.tei-transcription-choice:focus > .tei-transcription-tooltip {
+  display: block;
 }
 
 /* Annotation cards and fallback hover colors */

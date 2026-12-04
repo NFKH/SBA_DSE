@@ -140,7 +140,7 @@
 
           <category xml:id="sba-002-p144-registered-letter">
             <catDesc>
-              The edition tentatively reads “lost” where the starting transcription has “last.” Anthony’s reference to “its loss” later in the sentence supports the reading. The entry records her suspicion concerning Major Shreves and her hope that another explanation would be found.
+              The edition tentatively reads “lost” where the starting transcription has “last.” Anthony's reference to “its loss” later in the sentence supports the reading. The entry records her suspicion concerning Major Shreves and her hope that another explanation would be found.
             </catDesc>
           </category>
 
@@ -155,31 +155,85 @@
               Anthony encloses the passage about Dyer with pen strokes. The tentative reading “copy trial” may refer to a copy of the published account of her voting trial. The entry records that Dyer gave her $10, without stating what the money was for.
             </catDesc>
           </category>
-          
-          <category xml:id="note-missed-meeting">
+
+          <category xml:id="sba-002-p144-granada-meeting">
             <catDesc>
-              Anthony hears about Stanton's lecture from a fellow traveler and regrets missing her.
+              The editor tentatively reads “meeting” after “Granada.” The opening strokes suggest “meet-,” and the final descending stroke is consistent with Anthony's “g.” In the entry for 11 September on opening 145, Anthony reports speaking in the railroad station waiting room at Granada. That entry supports the proposed reading, although the connection between the two passages remains uncertain.
             </catDesc>
           </category>
           
-          <category xml:id="note-letter">
+          <category xml:id="sba-001-p026-cancelled-delevan">
             <catDesc>
-              Anthony writes that Stanton's letter did her good. She gives no details about its purpose.
+              Anthony crosses out the lines naming Delevan and F. W. Sturtevant under 12 February. Both names recur at the start of the 13 February entry.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p026-madison-lecture">
+            <catDesc>
+              Anthony attributes the cancellation of her Madison lecture to a reception that evening. She separately records taking tea with Mrs. Proudfit, whom she identifies by her former name, Elizabeth Ford.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p026-delavan-institute">
+            <catDesc>
+              Anthony records stopping at the state institute and names its superintendent. The entry also mentions a splendid audience. The venue for that audience remains unspecified.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p026-darlington-contacts">
+            <catDesc>
+            Anthony identifies Wrigglesworth as an editor and records that Magoon introduced her. Henry Sterling Magoon is a plausible identification for the introducer, although the middle initial in the transcription differs from the one in the congressional directory.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p026-missed-meeting">
+            <catDesc>
+              A fellow passenger told Anthony that she had gone to Warren to hear Stanton the previous evening. Anthony's response records her disappointment at having been nearby without meeting Stanton.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p026-gage-newspaper">
+            <catDesc>
+              Anthony reports that Mrs. Gage wrote about starting a paper in New York. Matilda Joslyn Gage later edited the National Citizen and Ballot Box from Syracuse. The February entry leaves the proposed paper unnamed.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p026-mineral-point-audience">
+            <catDesc>
+              Anthony describes a packed audience and records that people drove fourteen miles through mud and that some stayed overnight. The entry documents the effort listeners made to attend.
             </catDesc>
           </category>
           
-          <category xml:id="note-lebanon-vote">
+          <category xml:id="sba-001-p095-stanton-letter">
             <catDesc>
-              Anthony records a standing vote in support of woman suffrage at a temperance gathering.
+              Anthony records letters from Mrs. Spencer and Elizabeth Cady Stanton on the same day. She describes Stanton's letter as doing her soul good and refers to Stanton's daughter Harriot as Hattie. The entry records the personal value of correspondence received while traveling.
             </catDesc>
           </category>
-          
-          <category xml:id="note-christmas-visit">
+
+          <category xml:id="sba-001-p095-letter-wrapper">
             <catDesc>
-              Anthony records spending two hours with Stanton during a journey that involved waiting at depots and traveling by sleigh.
+              Wendell's letter places him in Vincennes. A separate message on the wrapper asks Anthony to address her next letter to Fort Scott. Anthony suspects he has left the post office, and his whereabouts when she receives the letter remain uncertain.
             </catDesc>
           </category>
-        
+
+          <category xml:id="sba-001-p095-temperance-suffrage-vote">
+            <catDesc>
+              Anthony records a temperance audience in Lebanon and a standing vote in support of woman suffrage. The entry shows the two causes sharing a meeting. Anthony describes the vote as solid and gives no count.
+            </catDesc>
+          </category>
+
+          <category xml:id="sba-001-p105-stanton-return-trip">
+            <catDesc>Anthony records spending two hours with Stanton earlier on 25 December. After the sleigh journey to Cincinnatus, she notes that her head cold is severe and decides against returning to Syracuse and Fayetteville to see and hear Stanton.</catDesc>
+          </category>
+
+          <category xml:id="sba-001-p105-cancelled-cincinnatus">
+            <catDesc>Anthony crosses out the heading naming Cincinnatus and M. L. Halbert under 26 December. The same two lines appear under 25 December. The uncanceled text records leaving C. in the morning and reaching Binghamton that afternoon.</catDesc>
+          </category>
+
+          <category xml:id="sba-001-p105-warwick-hall">
+            <catDesc>Anthony describes a hall above a livery stable and objects to asking people to sit there for an hour because of the smell. Her comment records the physical conditions of a venue from the perspective of someone expected to use it.</catDesc>
+          </category>
+                  
         </taxonomy>
       
       </classDecl>

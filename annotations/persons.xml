@@ -71,13 +71,110 @@
 
       <person xml:id="hannah-anthony-mosher">
         <persName>Hannah L. Anthony Mosher</persName>
-          <note>
+        <note>
               Susan B. Anthony's sister. On 23 January 1877, Anthony records
               receiving discouraging news about Hannah's health through letters.
               On 10 September 1877, she mentions Hannah again in connection with
               money and a stay in Kansas and Colorado.
-          </note>
+        </note>
       </person>
+
+      <person xml:id="elizabeth-ford-proudfit">
+        <persName>Elizabeth Ford Proudfit</persName>
+        <note>
+          Anthony identifies Mrs. Andrew Proudfit as Elizabeth Ford and records taking tea with her in Madison on 12 February 1878.
+        </note>
+      </person>
+
+      <person xml:id="fw-sturtevant">
+        <persName>F. W. Sturtevant</persName>
+        <note>
+            Named with Delevan in the canceled lines for 12 February and again in the entry for 13 February 1878. Anthony gives no role in either passage.
+        </note>
+      </person>
+
+      <person xml:id="wh-de-motte">
+        <persName>W. H. De Motte</persName>
+        <note>
+            Superintendent of the Wisconsin School for the Deaf from 1875 to 1880. Anthony refers to him as Pres. DeMotte.
+        </note>
+      </person>
+
+      <person xml:id="wj-wrigglesworth">
+        <persName>W. J. Wrigglesworth</persName>
+        <note>
+            Anthony identifies him as an editor in Darlington. An 1873 newspaper directory lists him as publisher of The Republican there.
+        </note>
+      </person>
+
+      <person xml:id="henry-sterling-magoon">
+        <persName>Henry Sterling Magoon</persName>
+        <note>
+            Lawyer associated with Darlington and former U.S. representative for Wisconsin. A provisional identification for the Magoon who introduced Anthony on 14 February 1878.
+        </note>
+      </person>
+
+      <person xml:id="gw-field-mineral-point">
+        <persName>Dr. G. W. Field</persName>
+        <note>
+            Named at the start of Anthony's Mineral Point entry for 15 February 1878. The entry gives no further role.
+        </note>
+      </person>
+
+      <person xml:id="matilda-joslyn-gage">
+        <persName>Matilda Joslyn Gage</persName>
+        <note>
+            Suffrage organizer and editor. Probably the Mrs. Gage whose letter Anthony mentions on 15 February 1878.
+        </note>
+      </person>
+      
+      <person xml:id="harriot-stanton-blatch">
+        <persName>Harriot Stanton Blatch</persName>
+        <idno type="VIAF">https://viaf.org/viaf/25408178/</idno>
+        <note>
+            Elizabeth Cady Stanton's daughter, called Hattie in the entry for 15 November 1878.
+        </note>
+      </person> 
+
+      <person xml:id="nannie-janney">
+        <persName>Nannie Janney</persName>
+        <note>Named in Anthony's Waynesville entry for 15 November 1878.</note>
+      </person>
+
+      <person xml:id="op-kinsey-lebanon">
+        <persName>O. P. Kinsey</persName>
+        <note>Named at the start of the Lebanon entry for 16 November 1878. The entry gives no further role.</note>
+      </person>
+
+      <person xml:id="wendell-correspondent">
+        <persName>Wendell</persName>
+        <note>Correspondent whose letter Anthony records finding in Lebanon on 16 November 1878. The entry gives his first name only.</note>
+      </person>
+
+      <person xml:id="mr-janney-lebanon">
+        <persName>Mr Janney</persName>
+        <note>Anthony records that he drove her to Lebanon on 16 November 1878.</note>
+      </person>
+
+      <person xml:id="mrs-hartough-lebanon">
+        <persName>Mrs Hartough</persName>
+        <note>Named in the Lebanon entry for 17 November 1878 in connection with wanting to vote.</note>
+      </person>
+
+      <person xml:id="ml-halbert-cincinnatus">
+        <persName>M. L. Halbert</persName>
+        <note>Named under Cincinnatus on 25 December 1878 and in the crossed-out heading for 26 December.</note>
+      </person>
+
+      <person xml:id="harriet-richardson-wilkinson">
+        <persName>Harriet Richardson Wilkinson</persName>
+        <note>Anthony's cousin, who welcomed her in Binghamton on 26 December 1878.</note>
+      </person>
+
+      <person xml:id="catherine-a-welling">
+        <persName>Catherine A. Welling</persName>
+        <note>Named in Anthony's Warwick entry for 28 December 1878, where she is described as formerly of Elmira.</note>
+      </person>   
 
     </listPerson>
   </standOff>
