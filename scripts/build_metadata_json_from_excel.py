@@ -5,8 +5,8 @@ import pandas as pd
 
 # Input / output paths
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-INPUT_XLSX = DATA_DIR / "SBA_Papers_Metadata.xlsx"
-OUTPUT_JSON = DATA_DIR / "metadata.json"
+INPUT_XLSX = DATA_DIR / "../data/SBA_Papers_Metadata.xlsx"
+OUTPUT_JSON = DATA_DIR / "../data/metadata.json"
 SHEET_NAME = 0  # first sheet
 
 def normalize_value(value):
