@@ -73,7 +73,7 @@
                 Each transcription is linked to the corresponding Library of Congress facsimile. The
                 documentary approach takes the individual manuscript as the basis
                 for editorial decisions and makes the relationship between image,
-                transcription, and editorial intervention explicit. 
+                transcription, and editorial intervention explicit (<a href="#cite-pierazzo">Pierazzo</a>). 
               </p>
 
               <p>
@@ -83,7 +83,7 @@
                 catalogued for this project from <em>Susan B. Anthony Papers: Daybook
                 and Diaries, 1856-1906</em>, a series held by the Library of Congress
                 Manuscript Division.
-                <a href="https://www.medialibrary.it/media/ricercaopen.aspx?keywords=diaries&amp;seltip=960&amp;page=1&amp;seltag=9531">MLOL search</a>
+                <a href="#cite-mlol">MLOL search</a>
               </p>
 
               <p>
@@ -92,7 +92,6 @@
                 and annotation pilot. The edition links the transcription to the facsimile so
                 readers can check editorial decisions against the manuscript. Passages
                 are cited by diary year, project opening number, and entry date.
-                <cite><a href="https://doi.org/10.1093/llc/fqr033">Elena Pierazzo, “A Rationale of Digital Documentary Editions”</a></cite>.
               </p>
 
               <p>
@@ -216,7 +215,7 @@
                 <h2>3. TEI Header and Metadata</h2>
                 <p>The <code>&lt;teiHeader&gt;</code> documents the provenance and editorial responsibility of each TEI file. The metadata model records the diary title and year, Susan B. Anthony as author, the project item identifier, the holding institution and archival reference, and the relationship between the manuscript, digital facsimile, crowdsourced transcription, and edited text.</p>
                 <p>The <code>&lt;fileDesc&gt;</code> identifies the edition and its source. </p>
-                <p>The <code>&lt;sourceDesc&gt;</code> refers to the Library of Congress item and credits the volunteer transcription used as the starting text.The <code>&lt;bibl&gt;</code> explains how the volunteer transcription was adapted for this edition.<a href="https://www.loc.gov/item/2020445591/">Library of Congress transcription dataset</a>.</p>
+                <p>The <code>&lt;sourceDesc&gt;</code> refers to the Library of Congress item and credits the volunteer transcription used as the starting text.The <code>&lt;bibl&gt;</code> explains how the volunteer transcription was adapted for this edition.(<a href="#cite-transcription-data">Library of Congress transcription dataset</a>).</p>
                 <p>The <code>&lt;editorialDecl&gt;</code> records
                 which features of the source are retained, how uncertain readings and editorial
                 changes are marked, and what information is annotated. It also explains how
@@ -384,8 +383,8 @@
                 These conventions draw on Marjorie Burghart's DEMM chapters on
                 structure and transcription and on the TEI P5 guidance for
                 representing primary sources.
-                <cite><a href="https://digitalmanuscripts.history.qmul.ac.uk/digital-editing-of-medieval-texts-a-textbook/">Burghart, “Structure and Layout” and “Transcription or Diplomatic Edition”</a></cite>.
-                <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html">TEI P5, “Representation of Primary Sources”</a></cite>.
+                (<a href="#cite-burghart-transcription">Burghart, “Structure and Layout” and “Transcription or Diplomatic Edition”</a>),
+                (<a href="#cite-tei-primary">TEI P5</a>).
               </p>
             </section>
 
@@ -611,10 +610,7 @@
                 replaces the cancelled wording, <code>&lt;subst&gt;</code> groups them as
                 one revision. In the 17 January 1877 entry, “Eighth” is crossed out and
                 “Ninth” is written above it.
-                <a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=27">1877 diary, opening 27, 17 January 1877</a>.
-                <cite><a href="https://digitalmanuscripts.history.qmul.ac.uk/wp-content/uploads/2017/09/02-Transcription-MB.pdf">Marjorie Burghart, “Transcription or Diplomatic Edition”</a></cite>.
-                <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-choice.html">TEI P5, “choice”</a></cite>.
-                <cite><a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-subst.html">TEI P5, “subst”</a></cite>.
+                (<a href="viewer.html?file=SBA_002_Viewer.xml&amp;page=27">1877 diary, opening 27, 17 January 1877</a>).
               </p>
 
               <h3 id="editorial-display">How Editorial Markup Appears in the Viewer</h3>
@@ -933,7 +929,7 @@
                 serve different reading tasks. The distinction follows Baillot
                 and Busch's account of the multiple ways readers can enter and
                 use a digital scholarly edition.
-                <cite><a href="https://doi.org/10.4000/variants.1220">Anne Baillot and Anna Busch, “Editing for Man and Machine. Digital Scholarly Editions and their Users”</a></cite>.
+                (<a href="#cite-baillot-busch"> Baillot and Busch</a>).
               </p>
             </section>
 
@@ -1019,6 +1015,106 @@
                 the same criteria. The 1888 diary offers a possible comparison
                 once that broader sample is in place.
               </p>
+            </section>
+            
+            <section id="works-cited">
+              <h2>Works Cited</h2>
+
+              <ul class="list-unstyled" style="padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere;">
+                <li id="cite-loc-collection" class="mb-2">
+                  “About This Collection.” <em>Susan B. Anthony Papers</em>, Library of Congress.
+                  <a href="https://www.loc.gov/collections/susan-b-anthony-papers/about-this-collection/">Collection guide</a>.
+                </li>
+
+                <li id="cite-diary-1877" class="mb-2">
+                  Anthony, Susan B. <em>Diary, 1877</em>. 1877.
+                  <em>Susan B. Anthony Papers: Daybook and Diaries, 1856-1906</em>,
+                  Manuscript Division, Library of Congress.
+                  <a href="https://www.loc.gov/item/mss11049010/">Digital item</a> ·
+                  <a href="https://www.loc.gov/item/mss11049010/manifest.json">IIIF manifest</a>.
+                </li>
+
+                <li id="cite-diary-1878" class="mb-2">
+                  Anthony, Susan B. <em>Diary, 1878</em>. 1878.
+                  <em>Susan B. Anthony Papers: Daybook and Diaries, 1856-1906</em>,
+                  Manuscript Division, Library of Congress.
+                  <a href="https://www.loc.gov/item/mss11049011/">Digital item</a> ·
+                  <a href="https://www.loc.gov/item/mss11049011/manifest.json">IIIF manifest</a>.
+                </li>
+
+                <li id="cite-baillot-busch" class="mb-2">
+                  Baillot, Anne, and Anna Busch. “Editing for Man and Machine:
+                  Digital Scholarly Editions and Their Users.” <em>Variants</em>,
+                  nos. 15-16, 2021, pp. 175-87.
+                  <a href="https://doi.org/10.4000/variants.1220">doi:10.4000/variants.1220</a>.
+                </li>
+
+                <li id="cite-britannica-bio" class="mb-2">
+                  Britannica Editors. “Susan B. Anthony.” <em>Encyclopaedia Britannica</em>,
+                  16 Nov. 2026.
+                  <a href="https://www.britannica.com/biography/Susan-B-Anthony">Biography</a>.
+                </li>
+
+                <li id="cite-burghart-layout" class="mb-2">
+                  Burghart, Marjorie. “Structure and Layout.”
+                  <em>Digital Editing of Medieval Texts: A Textbook</em>, ch. 1,
+                  Digital Editing of Medieval Manuscripts.
+                  <a href="https://digitalmanuscripts.history.qmul.ac.uk/wp-content/uploads/2017/09/01-Structure-MB.pdf">Chapter PDF</a>.
+                </li>
+
+                <li id="cite-burghart-transcription" class="mb-2">
+                  Burghart, Marjorie. “Transcription or Diplomatic Edition.”
+                  <em>Digital Editing of Medieval Texts: A Textbook</em>, ch. 2,
+                  Digital Editing of Medieval Manuscripts.
+                  <a href="https://digitalmanuscripts.history.qmul.ac.uk/wp-content/uploads/2017/09/02-Transcription-MB.pdf">Chapter PDF</a>.
+                </li>
+
+                <li id="cite-pierazzo" class="mb-2">
+                  Pierazzo, Elena. “A Rationale of Digital Documentary Editions.”
+                  <em>Literary and Linguistic Computing</em>, vol. 26, no. 4,
+                  2011, pp. 463-77.
+                  <a href="https://doi.org/10.1093/llc/fqr033">doi:10.1093/llc/fqr033</a>.
+                </li>
+
+                <li id="cite-mlol" class="mb-2">
+                  Search results for “diaries,” filtered by Manuscripts and Suffragists.
+                  <em>MediaLibraryOnLine</em>.
+                  <a href="https://www.medialibrary.it/media/ricercaopen.aspx?keywords=diaries&amp;seltip=960&amp;page=1&amp;seltag=9531">Catalogue search</a>.
+                </li>
+
+                <li id="cite-shillingsburg" class="mb-2">
+                  Shillingsburg, Peter. “Development Principles for Virtual Archives and
+                  Editions.” 2013. <em>Loyola eCommons</em>, Loyola University Chicago.
+                  <a href="https://ecommons.luc.edu/ctsdh_pubs/4/">Repository copy</a>.
+                </li>
+
+                <li id="cite-btp" class="mb-2">
+                  “Susan B. Anthony Papers.” <em>By the People</em>, Library of Congress.
+                  <a href="https://crowd.loc.gov/campaigns/susan-b-anthony-papers/">Volunteer transcription campaign</a>.
+                </li>
+
+                <li id="cite-britannica-achievements" class="mb-2">
+                  “Susan B. Anthony’s Achievements.” <em>Encyclopaedia Britannica</em>.
+                  <a href="https://www.britannica.com/summary/Susan-B-Anthonys-Achievements">Achievements</a>.
+                </li>
+
+                <li id="cite-britannica-timeline" class="mb-2">
+                  “Susan B. Anthony Timeline.” <em>Encyclopaedia Britannica</em>.
+                  <a href="https://www.britannica.com/summary/Susan-B-Anthony-Timeline">Timeline</a>.
+                </li>
+
+                <li id="cite-tei-primary" class="mb-2">
+                  TEI Consortium. “Representation of Primary Sources.”
+                  <em>TEI P5 Guidelines</em>, ch. 12.
+                  <a href="https://tei-c.org/release/doc/tei-p5-doc/en/html/PH.html">Chapter 12</a>.
+                </li>
+
+                <li id="cite-transcription-data" class="mb-2">
+                  <em>Transcription Datasets from Susan B. Anthony Papers,
+                  Manuscript Division</em>. Library of Congress.
+                  <a href="https://www.loc.gov/item/2020445591/">Dataset record</a>.
+                </li>
+              </ul>
             </section>
         </main>
     </div>
