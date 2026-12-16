@@ -151,6 +151,26 @@
         <idno type="GeoNames">https://www.geonames.org/5116497/elmira.html</idno>
       </place>
 
+      <place xml:id="waynesville-oh">
+        <placeName>Waynesville, Ohio</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4527805/waynesville.html</idno>
+      </place>
+
+      <place xml:id="vincennes-in">
+        <placeName>Vincennes, Indiana</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4266307/vincennes.html</idno>
+      </place>
+
+      <place xml:id="fort-scott-ks">
+        <placeName>Fort Scott, Kansas</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4271690/fort-scott.html</idno>
+      </place>
+
+      <place xml:id="germantown-oh">
+        <placeName>Germantown, Ohio</placeName>
+        <idno type="GeoNames">https://www.geonames.org/4512620/germantown.html</idno>
+      </place>
+
     </listPlace>
   </standOff>
   <text><body><p>Place records for the edition.</p></body></text>
